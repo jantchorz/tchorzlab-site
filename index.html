@@ -53,18 +53,19 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 14px;
+      padding: 0;
       background: #ffffff;
       border: 1px solid var(--border);
       border-radius: 0;
       text-decoration: none;
+      overflow: hidden;
     }
 
     .uni-box img {
       display: block;
       width: 100%;
-      max-height: 92px;
-      object-fit: contain;
+      height: auto;
+      object-fit: cover;
     }
 
     .tile-btn {
@@ -103,31 +104,42 @@
       height: 100%;
     }
 
+    /* Hero komplett ungekürzt (Leber + Schriftzug vollständig sichtbar) */
     .hero {
       position: relative;
-      min-height: 460px;
-      display: flex;
-      align-items: flex-end;
-      padding: 2.5rem 2rem;
-      color: #ffffff;
-      background:
-        linear-gradient(to top, rgba(15, 23, 42, 0.86), rgba(15, 23, 42, 0.22) 55%, rgba(15, 23, 42, 0.3)),
-        url("Physiology-Background.jpg") center / cover no-repeat;
+      width: 100%;
+      background: #0f172a;
       border-radius: 0;
+      overflow: hidden;
     }
 
-    .hero-inner { width: 100%; }
+    .hero img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+    }
+
+    .hero-caption {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 2.25rem 2rem 1.5rem;
+      color: #ffffff;
+      background: linear-gradient(to top, rgba(15, 23, 42, 0.88), rgba(15, 23, 42, 0));
+    }
 
     .hero h1 {
-      margin: 0 0 0.3rem;
-      font-size: clamp(2.1rem, 4vw, 3.3rem);
+      margin: 0 0 0.25rem;
+      font-size: clamp(2rem, 3.8vw, 3.2rem);
       font-weight: 800;
       letter-spacing: -0.02em;
     }
 
     .hero p {
       margin: 0;
-      font-size: 1.08rem;
+      font-size: 1.05rem;
       color: rgba(255, 255, 255, 0.95);
     }
 
@@ -427,7 +439,7 @@
   <div class="layout">
     <aside class="sidebar" aria-label="Lab navigation">
       <a class="uni-box" href="https://uni-tuebingen.de/en/" target="_blank" rel="noopener noreferrer" title="University of Tübingen">
-        <img src="university.png" alt="University of Tübingen" />
+        <img src="University_Square.jpg" alt="University of Tübingen" />
       </a>
 
       <button type="button" class="tile-btn" data-open-overlay="team">
@@ -449,14 +461,15 @@
 
     <main class="main-col">
       <header class="hero">
-        <div class="hero-inner">
+        <img src="Physiology-Background.jpg" alt="Liver physiology background" />
+        <div class="hero-caption">
           <h1>Tchorz Lab</h1>
           <p>Institute of Physiology I · Faculty of Medicine · University of Tübingen</p>
         </div>
       </header>
 
       <div class="stripe-box">
-        <img src="stripe%20image.png" alt="Tchorz Lab research overview stripe" />
+        <img src="stripe%20image%20narrow.png" alt="Tchorz Lab research overview stripe" />
         <div class="stripe-links">
           <span><strong>Tchorz Lab</strong> · Institute of Physiology I · University of Tübingen</span>
           <a href="https://uni-tuebingen.de/en/" target="_blank" rel="noopener noreferrer">uni-tuebingen.de</a>
@@ -487,7 +500,7 @@
           </div>
 
           <a class="uni-emblem" href="https://uni-tuebingen.de/en/" target="_blank" rel="noopener noreferrer" title="University of Tübingen">
-            <img src="university.png" alt="University of Tübingen emblem" />
+            <img src="University_Square.jpg" alt="University of Tübingen emblem" />
           </a>
         </div>
 
@@ -580,57 +593,4 @@
           <li><strong>Planas-Paz L, ..., Roma G, Tchorz JS*</strong> (2019). YAP, but not RSPO-LGR4/5, signaling in biliary epithelial cells promotes a ductular reaction in response to liver injury. <em>Cell Stem Cell</em>. <a href="https://doi.org/10.1016/j.stem.2019.04.005" target="_blank" rel="noopener noreferrer">DOI</a></li>
           <li><strong>Planas-Paz L, Orsini V, Boulter L, ..., Ruffner H, Tchorz JS*</strong> (2016). The RSPO-LGR4/5-ZNRF3/RNF43 module controls liver zonation and size. <em>Nature Cell Biology</em>. <a href="https://doi.org/10.1038/ncb3337" target="_blank" rel="noopener noreferrer">DOI</a></li>
           <li><strong>Marti P, Stein C, Blumer T, ..., Terracciano LM, Heim MH, Tchorz JS*</strong> (2015). YAP promotes proliferation, chemoresistance, and angiogenesis in human cholangiocarcinoma through TEAD transcription factors. <em>Hepatology</em>. <a href="https://doi.org/10.1002/hep.27992" target="_blank" rel="noopener noreferrer">DOI</a></li>
-          <li><strong>Dill MT, Tornillo L, ..., Bettler B*, Heim MH*, Tchorz JS*</strong> (2013). Constitutive Notch2 signaling induces hepatic tumors in mice. <em>Hepatology</em>. <a href="https://doi.org/10.1002/hep.26165" target="_blank" rel="noopener noreferrer">DOI</a></li>
-        </ol>
-      </section>
-
-      <section id="panel-join" class="overlay-panel">
-        <div class="join-layout">
-          <img src="physiology-tuebingen-join%20our%20lab.png" alt="Join our lab in Tübingen" />
-          <div>
-            <p style="margin-top:0;color:var(--muted);">Open positions at the Institute of Physiology I in Tübingen:</p>
-            <div class="job-card">
-              <h3>Research Technician – Cell Culture</h3>
-              <p style="margin:0;color:var(--muted);">Primary hepatocyte, biliary epithelial cell (BEC), and organoid culture workflows.</p>
-            </div>
-            <div class="job-card">
-              <h3>PhD Student – Data Science</h3>
-              <p style="margin:0;color:var(--muted);">Single-cell RNA-seq, spatial transcriptomics (Visium HD, GeoMx, MERFISH), and CRISPR screens.</p>
-            </div>
-            <p style="margin-bottom:0;">Contact: <a href="mailto:jan.tchorz@med.uni-tuebingen.de" style="color:var(--accent);font-weight:600;">jan.tchorz@med.uni-tuebingen.de</a></p>
-          </div>
-        </div>
-      </section>
-    </div>
-  </div>
-
-  <dialog id="covers-lightbox" class="lightbox">
-    <div class="lightbox-bar">
-      <span>Selected Journal Covers</span>
-      <button type="button" class="lightbox-close" id="close-covers-lightbox">Close</button>
-    </div>
-    <img src="paper%20covers.png" alt="Selected journal covers enlarged" />
-  </dialog>
-
-  <script>
-    document.addEventListener("DOMContentLoaded", function () {
-      const overlay = document.getElementById("page-overlay");
-      const titleEl = document.getElementById("overlay-title");
-      const closeBtn = document.getElementById("overlay-close");
-      const triggers = document.querySelectorAll("[data-open-overlay]");
-      const titles = {
-        team: "Team",
-        research: "Research",
-        publications: "Publications",
-        join: "Join our Lab"
-      };
-      const panels = {
-        team: document.getElementById("panel-team"),
-        research: document.getElementById("panel-research"),
-        publications: document.getElementById("panel-publications"),
-        join: document.getElementById("panel-join")
-      };
-
-      function openOverlay(key) {
-        if (!panels[key] || !overlay) return;
-        Object.keys(panels).forEach(function (k) {
+          <li><strong>Dill MT, Tornillo L, ..., Bettler B*, Heim MH*, Tchorz JS*</strong> (2013). Constitut
