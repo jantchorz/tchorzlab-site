@@ -6,7 +6,7 @@
   <title>Tchorz Lab – Institute of Physiology I, University of Tübingen</title>
   <style>
     :root {
-      --gap: 10px;
+      --gap: 8px;
       --bg: #ffffff;
       --surface: #ffffff;
       --soft: #f8fafc;
@@ -23,6 +23,8 @@
     html, body {
       margin: 0;
       padding: 0;
+      width: 100%;
+      height: 100%;
       background: var(--bg);
       color: var(--ink);
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
@@ -30,30 +32,37 @@
 
     .collage {
       display: grid;
-      grid-template-columns: 19.6% calc(80.4% - var(--gap));
+      grid-template-columns: 18% minmax(0, 1fr);
+      grid-template-rows: 1.15fr 1fr 1fr 1fr 1fr;
       gap: var(--gap);
       padding: var(--gap);
-      width: 100%;
-      max-width: 1680px;
-      margin: 0 auto;
-      aspect-ratio: 1366 / 720;
+      width: 100vw;
+      height: 100vh;
+      max-width: none;
+      margin: 0;
       background: #ffffff;
     }
 
-    .left-col {
-      display: grid;
-      grid-template-rows: 1.18fr 1fr 1fr 1fr 1fr;
-      gap: var(--gap);
-      height: 100%;
-      min-height: 0;
+    .uni-tile {
+      grid-column: 1;
+      grid-row: 1;
     }
 
-    .right-col {
-      display: grid;
-      grid-template-rows: 4.18fr 1fr;
-      gap: var(--gap);
-      height: 100%;
-      min-height: 0;
+    .tile-team { grid-column: 1; grid-row: 2; }
+    .tile-research { grid-column: 1; grid-row: 3; }
+    .tile-publications { grid-column: 1; grid-row: 4; }
+    .tile-join { grid-column: 1; grid-row: 5; }
+
+    .hero {
+      grid-column: 2;
+      grid-row: 1 / 5;
+      background: #0f172a;
+    }
+
+    .stripe-box {
+      grid-column: 2;
+      grid-row: 5;
+      background: #0f172a;
     }
 
     .uni-tile,
@@ -64,18 +73,19 @@
       display: block;
       width: 100%;
       height: 100%;
+      min-width: 0;
       min-height: 0;
       overflow: hidden;
       border: 0;
       margin: 0;
       padding: 0;
-      background: #ffffff;
       text-decoration: none;
     }
 
     .tile-btn {
       cursor: pointer;
       appearance: none;
+      background: #ffffff;
     }
 
     .tile-btn:hover {
@@ -94,14 +104,6 @@
       pointer-events: none;
     }
 
-    .hero {
-      background: #0f172a;
-    }
-
-    .stripe-box {
-      background: #0f172a;
-    }
-
     .stripe-credit {
       position: absolute;
       right: 10px;
@@ -116,21 +118,29 @@
 
     @media (max-width: 900px) {
       .collage {
-        aspect-ratio: auto;
-        grid-template-columns: 1fr;
-      }
-      .left-col {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        grid-template-rows: auto repeat(2, 130px);
+        width: 100%;
         height: auto;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-rows: auto auto auto auto auto;
       }
       .uni-tile {
-        grid-column: 1 / -1;
+        grid-column: 1 / 3;
+        grid-row: 1;
         height: 120px;
       }
-      .right-col {
-        grid-template-rows: 260px 120px;
-        height: auto;
+      .hero {
+        grid-column: 1 / 3;
+        grid-row: 2;
+        height: 260px;
+      }
+      .tile-team { grid-column: 1; grid-row: 3; height: 120px; }
+      .tile-research { grid-column: 2; grid-row: 3; height: 120px; }
+      .tile-publications { grid-column: 1; grid-row: 4; height: 120px; }
+      .tile-join { grid-column: 2; grid-row: 4; height: 120px; }
+      .stripe-box {
+        grid-column: 1 / 3;
+        grid-row: 5;
+        height: 120px;
       }
     }
 
@@ -259,38 +269,34 @@
 <body>
 
   <div class="collage">
-    <aside class="left-col" aria-label="Lab navigation">
-      <a class="uni-tile" href="https://uni-tuebingen.de/en/" target="_blank" rel="noopener noreferrer" title="University of Tübingen">
-        <img src="University_Square.jpg" alt="University of Tübingen" />
-      </a>
+    <a class="uni-tile" href="https://uni-tuebingen.de/en/" target="_blank" rel="noopener noreferrer" title="University of Tübingen">
+      <img src="Universitty_Square_2.jpg" alt="University of Tübingen" onerror="this.onerror=null;this.src='Universitty_Square_2.png';" />
+    </a>
 
-      <button type="button" class="tile-btn" data-open-overlay="team">
-        <img src="1_Team.png" alt="Team" />
-      </button>
+    <button type="button" class="tile-btn tile-team" data-open-overlay="team">
+      <img src="1_Team.png" alt="Team" />
+    </button>
 
-      <button type="button" class="tile-btn" data-open-overlay="research">
-        <img src="2_Research.png" alt="Research" />
-      </button>
+    <button type="button" class="tile-btn tile-research" data-open-overlay="research">
+      <img src="2_Research.png" alt="Research" />
+    </button>
 
-      <button type="button" class="tile-btn" data-open-overlay="publications">
-        <img src="3_Publications.png" alt="Publications" />
-      </button>
+    <button type="button" class="tile-btn tile-publications" data-open-overlay="publications">
+      <img src="3_Publications.png" alt="Publications" />
+    </button>
 
-      <button type="button" class="tile-btn" data-open-overlay="join">
-        <img src="4_Join_our_Lab.png" alt="Join our Lab" />
-      </button>
-    </aside>
+    <button type="button" class="tile-btn tile-join" data-open-overlay="join">
+      <img src="4_Join_our_Lab.png" alt="Join our Lab" />
+    </button>
 
-    <main class="right-col">
-      <header class="hero">
-        <img src="hero_new.jpg" alt="Tchorz Lab – Physiology mural" onerror="this.src='Physiology-Background.jpg';" />
-      </header>
+    <header class="hero">
+      <img src="Hero_new3.jpg" alt="Tchorz Lab – Physiology mural" onerror="this.onerror=null;this.src='Hero_new3.png';" />
+    </header>
 
-      <div class="stripe-box">
-        <img src="stripe%20image%20narrow.png" alt="Tchorz Lab research overview stripe" />
-        <span class="stripe-credit">image by Vanessa Orsini</span>
-      </div>
-    </main>
+    <div class="stripe-box">
+      <img src="stripe_narrow_2.png" alt="Tchorz Lab research overview stripe" onerror="this.onerror=null;this.src='stripe_narrow_2.jpg';" />
+      <span class="stripe-credit">image by Vanessa Orsini</span>
+    </div>
   </div>
 
   <div id="page-overlay" class="page-overlay" role="dialog" aria-modal="true" aria-labelledby="overlay-title">
@@ -315,7 +321,7 @@
           </div>
 
           <a class="uni-emblem" href="https://uni-tuebingen.de/en/" target="_blank" rel="noopener noreferrer" title="University of Tübingen">
-            <img src="University_Square.jpg" alt="University of Tübingen emblem" />
+            <img src="Universitty_Square_2.jpg" alt="University of Tübingen emblem" onerror="this.onerror=null;this.src='Universitty_Square_2.png';" />
           </a>
         </div>
 
@@ -346,21 +352,21 @@
           <article class="research-card">
             <div class="research-media"><img src="dissecting%20metabolic%20and%20cellular.png" alt="Metabolic and cellular physiology" /></div>
             <div class="research-body">
-              <h3>Metabolic &amp; Cellular (Patho)physiology</h3>
+              <h3>Metabolic & Cellular (Patho)physiology</h3>
               <p>Dissecting metabolic zonation, cell plasticity, regeneration, maladaptive repair, and tumor development in liver disease.</p>
             </div>
           </article>
           <article class="research-card">
             <div class="research-media"><img src="complex%20organoid%20screening.png" alt="Complex organoid screening" /></div>
             <div class="research-body">
-              <h3>Organoid Models &amp; CRISPR Screens</h3>
+              <h3>Organoid Models & CRISPR Screens</h3>
               <p>Adult BEC organoids, single-cell transcriptomics, and CRISPR screening to identify repair mechanisms and drug targets.</p>
             </div>
           </article>
           <article class="research-card">
             <div class="research-media"><img src="Studying%20mechanism%20regulating%20tissue%20homeostasis.png" alt="Tissue homeostasis and regeneration" /></div>
             <div class="research-body">
-              <h3>Tissue Homeostasis &amp; Pathways</h3>
+              <h3>Tissue Homeostasis & Pathways</h3>
               <p>Wnt/β-catenin and Hippo/YAP-TAZ niche signaling controlling proliferation, zonation, and tumor formation.</p>
             </div>
           </article>
@@ -423,97 +429,4 @@
             </div>
             <div class="job-card">
               <h3>PhD Student – Data Science</h3>
-              <p style="margin:0;color:var(--muted);">Single-cell RNA-seq, spatial transcriptomics (Visium HD, GeoMx, MERFISH), and CRISPR screens.</p>
-            </div>
-            <p style="margin-bottom:0;">Contact: <a href="mailto:jan.tchorz@med.uni-tuebingen.de" style="color:var(--accent);font-weight:600;">jan.tchorz@med.uni-tuebingen.de</a></p>
-          </div>
-        </div>
-      </section>
-    </div>
-  </div>
-
-  <dialog id="covers-lightbox" class="lightbox">
-    <div class="lightbox-bar">
-      <span>Selected Journal Covers</span>
-      <button type="button" class="lightbox-close" id="close-covers-lightbox">Close</button>
-    </div>
-    <img src="paper%20covers.png" alt="Selected journal covers enlarged" />
-  </dialog>
-
-  <script>
-    (function () {
-      const overlay = document.getElementById("page-overlay");
-      const titleEl = document.getElementById("overlay-title");
-      const closeBtn = document.getElementById("overlay-close");
-      const titles = {
-        team: "Team",
-        research: "Research",
-        publications: "Publications",
-        join: "Join our Lab"
-      };
-      const panels = {
-        team: document.getElementById("panel-team"),
-        research: document.getElementById("panel-research"),
-        publications: document.getElementById("panel-publications"),
-        join: document.getElementById("panel-join")
-      };
-
-      function openOverlay(key, syncHash) {
-        if (!panels[key] || !overlay) return;
-        Object.keys(panels).forEach(function (k) {
-          panels[k].classList.toggle("active", k === key);
-        });
-        if (titleEl) titleEl.textContent = titles[key] || "Tchorz Lab";
-        overlay.classList.add("open");
-        document.body.style.overflow = "hidden";
-        if (syncHash && location.hash !== "#" + key) {
-          history.replaceState(null, "", "#" + key);
-        }
-      }
-
-      function closeOverlay() {
-        if (!overlay) return;
-        overlay.classList.remove("open");
-        document.body.style.overflow = "";
-        if (location.hash) {
-          history.replaceState(null, "", location.pathname + location.search);
-        }
-      }
-
-      document.addEventListener("click", function (e) {
-        const trigger = e.target.closest("[data-open-overlay]");
-        if (trigger) {
-          e.preventDefault();
-          openOverlay(trigger.dataset.openOverlay, true);
-          return;
-        }
-        if (e.target === closeBtn || e.target === overlay) {
-          closeOverlay();
-        }
-      });
-
-      document.addEventListener("keydown", function (e) {
-        if (e.key === "Escape" && overlay && overlay.classList.contains("open")) {
-          closeOverlay();
-        }
-      });
-
-      const initialHash = location.hash.replace("#", "").toLowerCase();
-      if (panels[initialHash]) {
-        openOverlay(initialHash, false);
-      }
-
-      const dialog = document.getElementById("covers-lightbox");
-      const openCovers = document.getElementById("open-covers-lightbox");
-      const closeCovers = document.getElementById("close-covers-lightbox");
-      if (dialog && openCovers && closeCovers) {
-        openCovers.addEventListener("click", function () { dialog.showModal(); });
-        closeCovers.addEventListener("click", function () { dialog.close(); });
-        dialog.addEventListener("click", function (e) {
-          if (e.target === dialog) dialog.close();
-        });
-      }
-    })();
-  </script>
-</body>
-</html>
+              <p style="margin:0;color:var(--
