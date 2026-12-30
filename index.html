@@ -23,52 +23,36 @@
     html, body {
       margin: 0;
       padding: 0;
+      min-height: 100dvh;
       background: var(--bg);
       color: var(--ink);
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       line-height: 1.6;
     }
 
-    /* Exakter 2-Spalten-Abschluss wie im Screenshot */
     .layout {
       display: grid;
-      grid-template-columns: 235px minmax(0, 1fr);
+      grid-template-columns: 245px minmax(0, 1fr);
       gap: var(--gap);
       padding: var(--gap);
+      min-height: 100dvh;
+      width: 100%;
       align-items: stretch;
       background: #ffffff;
-      max-width: 1600px;
-      margin: 0 auto;
     }
 
     @media (max-width: 960px) {
-      .layout { grid-template-columns: 1fr; }
+      .layout {
+        grid-template-columns: 1fr;
+        min-height: auto;
+      }
     }
 
     .sidebar {
       display: grid;
-      grid-template-rows: auto repeat(4, 1fr);
+      grid-template-rows: repeat(4, minmax(0, 1fr));
       gap: var(--gap);
-      border-radius: 0;
-    }
-
-    .uni-box {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0;
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 0;
-      text-decoration: none;
-      overflow: hidden;
-    }
-
-    .uni-box img {
-      display: block;
-      width: 100%;
-      height: auto;
-      object-fit: contain;
+      min-height: 0;
     }
 
     .tile-btn {
@@ -83,13 +67,13 @@
       display: block;
       width: 100%;
       height: 100%;
-      text-align: left;
+      min-height: 120px;
       transition: transform 0.14s ease, box-shadow 0.14s ease;
     }
 
     .tile-btn:hover {
       transform: translateY(-2px);
-      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12);
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.14);
     }
 
     .tile-btn img {
@@ -102,18 +86,24 @@
 
     .main-col {
       display: grid;
-      grid-template-rows: minmax(0, 1fr) auto;
+      grid-template-rows: minmax(0, 1fr) clamp(135px, 21vh, 230px);
       gap: var(--gap);
       min-width: 0;
+      min-height: 0;
     }
 
-    /* Hero: Leber & PHYSIOLOGY komplett sichtbar, füllt den oberen Bereich */
+    @media (max-width: 960px) {
+      .main-col {
+        grid-template-rows: minmax(320px, 56vh) auto;
+      }
+    }
+
     .hero {
       position: relative;
       width: 100%;
+      height: 100%;
       min-height: 0;
       background: #0f172a;
-      border-radius: 0;
       overflow: hidden;
     }
 
@@ -122,25 +112,41 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center;
+      object-position: center 42%;
     }
 
-    .hero-label {
+    .hero-title {
       position: absolute;
-      left: 18px;
-      bottom: 14px;
+      left: 22px;
+      bottom: 18px;
+      margin: 0;
       color: #ffffff;
-      font-weight: 800;
-      font-size: clamp(1.25rem, 2.2vw, 1.9rem);
-      letter-spacing: -0.01em;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+      font-weight: 900;
+      font-size: clamp(2rem, 3.6vw, 3.4rem);
+      line-height: 0.98;
+      letter-spacing: -0.02em;
+      text-shadow: 0 3px 16px rgba(0, 0, 0, 0.85);
     }
 
-    /* Stripe-Bild unten: schmal, ungekürzt, bündig mit der linken Spalte */
+    .bottom-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--gap);
+      min-height: 0;
+      align-items: stretch;
+    }
+
+    @media (max-width: 720px) {
+      .bottom-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
     .stripe-box {
       position: relative;
       width: 100%;
-      border-radius: 0;
+      height: 100%;
+      min-height: 120px;
       overflow: hidden;
       background: #0f172a;
     }
@@ -148,9 +154,9 @@
     .stripe-box img {
       display: block;
       width: 100%;
-      height: auto;
-      object-fit: contain;
-      border-radius: 0;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
     }
 
     .stripe-links {
@@ -158,27 +164,54 @@
       left: 0;
       right: 0;
       bottom: 0;
-      padding: 0.55rem 1rem;
+      padding: 0.6rem 1rem;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 0.75rem;
-      font-size: 0.85rem;
+      font-size: 0.88rem;
       color: #ffffff;
-      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85);
-      background: linear-gradient(to top, rgba(15, 23, 42, 0.65), rgba(15, 23, 42, 0));
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.9);
+      background: linear-gradient(to top, rgba(15, 23, 42, 0.62), rgba(15, 23, 42, 0));
     }
 
     .stripe-links a {
       color: #ffffff;
-      font-weight: 600;
+      font-weight: 700;
       text-decoration: none;
     }
 
     .stripe-links a:hover { text-decoration: underline; }
 
-    /* Overlay / Modal */
+    .uni-corner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      max-width: 340px;
+      padding: 0.45rem 0.9rem;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      text-decoration: none;
+      overflow: hidden;
+    }
+
+    .uni-corner img {
+      display: block;
+      height: 100%;
+      width: auto;
+      max-width: 100%;
+      object-fit: contain;
+    }
+
+    @media (max-width: 720px) {
+      .uni-corner {
+        max-width: none;
+        height: 110px;
+      }
+    }
+
     .page-overlay {
       position: fixed;
       inset: 0;
@@ -430,10 +463,6 @@
 
   <div class="layout">
     <aside class="sidebar" aria-label="Lab navigation">
-      <a class="uni-box" href="https://uni-tuebingen.de/en/" target="_blank" rel="noopener noreferrer" title="University of Tübingen">
-        <img src="University_Square.jpg" alt="University of Tübingen" />
-      </a>
-
       <button type="button" class="tile-btn" data-open-overlay="team">
         <img src="1_Team.png" alt="Team" />
       </button>
@@ -454,15 +483,21 @@
     <main class="main-col">
       <header class="hero">
         <img src="Physiology-Background.jpg" alt="Physiology mural and liver signaling" />
-        <div class="hero-label">Tchorz Lab</div>
+        <h1 class="hero-title">Tchorz<br />Lab</h1>
       </header>
 
-      <div class="stripe-box">
-        <img src="stripe%20image%20narrow.png" alt="Tchorz Lab research overview stripe" />
-        <div class="stripe-links">
-          <span>Institute of Physiology I · University of Tübingen</span>
-          <a href="https://uni-tuebingen.de/en/" target="_blank" rel="noopener noreferrer">uni-tuebingen.de</a>
+      <div class="bottom-row">
+        <div class="stripe-box">
+          <img src="stripe%20image%20narrow.png" alt="Tchorz Lab research overview stripe" />
+          <div class="stripe-links">
+            <span>Institute of Physiology I · University of Tübingen</span>
+            <a href="https://uni-tuebingen.de/en/" target="_blank" rel="noopener noreferrer">uni-tuebingen.de</a>
+          </div>
         </div>
+
+        <a class="uni-corner" href="https://uni-tuebingen.de/en/" target="_blank" rel="noopener noreferrer" title="University of Tübingen">
+          <img src="University_Square.jpg" alt="University of Tübingen" />
+        </a>
       </div>
     </main>
   </div>
@@ -484,119 +519,4 @@
             </p>
             <div class="btn-group">
               <a class="btn-link" href="CV_Jan_Tchorz_2026.pdf" target="_blank" rel="noopener noreferrer">Download CV (PDF)</a>
-              <a class="btn-link btn-sub" href="Biosketch.pdf" target="_blank" rel="noopener noreferrer">Biosketch (PDF)</a>
-            </div>
-          </div>
-
-          <a class="uni-emblem" href="https://uni-tuebingen.de/en/" target="_blank" rel="noopener noreferrer" title="University of Tübingen">
-            <img src="University_Square.jpg" alt="University of Tübingen emblem" />
-          </a>
-        </div>
-
-        <h3 style="margin:1.25rem 0 0.4rem;">Research Group</h3>
-        <div class="team-grid">
-          <div class="member-card"><h3>Prof. Dr. Thomas Wieder</h3><div class="member-role">Deputy Institute Director</div></div>
-          <div class="member-card"><h3>Gisela Wälder</h3><div class="member-role">Secretary</div></div>
-          <div class="member-card"><h3>PD Dr. Lisann Pelzl</h3><div class="member-role">Senior Postdoc</div></div>
-          <div class="member-card"><h3>Dr. Mehrdad Ghashghaeinia</h3><div class="member-role">Senior Postdoc</div></div>
-          <div class="member-card"><h3>Dr. Sebastian Bergling</h3><div class="member-role">Lead, Data Science</div></div>
-          <div class="member-card"><h3>Dr. Carlotta Mayer</h3><div class="member-role">Postdoc</div></div>
-          <div class="member-card"><h3>Dr. Josefin Weber</h3><div class="member-role">Postdoc</div></div>
-          <div class="member-card"><h3>Claudia Lück Delgado</h3><div class="member-role">PhD Student</div></div>
-          <div class="member-card"><h3>Nastassja Lehman</h3><div class="member-role">Scientific Associate, Histology</div></div>
-          <div class="member-card"><h3>Hanna Sommer</h3><div class="member-role">Master Student</div></div>
-        </div>
-
-        <h3 style="margin:1.5rem 0 0.4rem;">Teaching Staff</h3>
-        <div class="team-grid">
-          <div class="member-card"><h3>Prof. Dr. Dr. Wolfgang Bernhard</h3><div class="member-role">Lecturer</div></div>
-          <div class="member-card"><h3>Prof. Dr. Dr. Sascha Venturelli</h3><div class="member-role">Lecturer</div></div>
-          <div class="member-card"><h3>Dr. Peter Dreischer</h3><div class="member-role">Lead, Practical Courses in Physiology</div></div>
-        </div>
-      </section>
-
-      <section id="panel-research" class="overlay-panel">
-        <div class="research-grid">
-          <article class="research-card">
-            <div class="research-media"><img src="dissecting%20metabolic%20and%20cellular.png" alt="Metabolic and cellular physiology" /></div>
-            <div class="research-body">
-              <h3>Metabolic & Cellular (Patho)physiology</h3>
-              <p>Dissecting metabolic zonation, cell plasticity, regeneration, maladaptive repair, and tumor development in liver disease.</p>
-            </div>
-          </article>
-          <article class="research-card">
-            <div class="research-media"><img src="complex%20organoid%20screening.png" alt="Complex organoid screening" /></div>
-            <div class="research-body">
-              <h3>Organoid Models & CRISPR Screens</h3>
-              <p>Adult BEC organoids, single-cell transcriptomics, and CRISPR screening to identify repair mechanisms and drug targets.</p>
-            </div>
-          </article>
-          <article class="research-card">
-            <div class="research-media"><img src="Studying%20mechanism%20regulating%20tissue%20homeostasis.png" alt="Tissue homeostasis and regeneration" /></div>
-            <div class="research-body">
-              <h3>Tissue Homeostasis & Pathways</h3>
-              <p>Wnt/β-catenin and Hippo/YAP-TAZ niche signaling controlling proliferation, zonation, and tumor formation.</p>
-            </div>
-          </article>
-          <article class="research-card">
-            <div class="research-media"><img src="studying%20multicellular%20dynamics.png" alt="Multicellular dynamics" /></div>
-            <div class="research-body">
-              <h3>Multicellular Dynamics</h3>
-              <p>Studying cell plasticity and regeneration across organ systems and disease states.</p>
-            </div>
-          </article>
-          <article class="research-card">
-            <div class="research-media"><img src="Bild1.jpg" alt="Spatial transcriptomics" /></div>
-            <div class="research-body">
-              <h3>Spatial Profiling</h3>
-              <p>Spatial transcriptomics and tissue mapping of human liver disease samples.</p>
-            </div>
-          </article>
-          <article class="research-card">
-            <div class="research-media"><img src="Collaborative-network.png" alt="Collaborations" /></div>
-            <div class="research-body">
-              <h3>Collaborations</h3>
-              <p>International academic and industry partnerships across Europe, North America, and Asia.</p>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section id="panel-publications" class="overlay-panel">
-        <div class="banner-frame">
-          <button type="button" id="open-covers-lightbox" aria-label="View paper covers in full size">
-            <img src="paper%20covers.png" alt="Selected journal covers" />
-          </button>
-        </div>
-        <ol class="pub-list">
-          <li><strong>Slabber CF, Tchorz JS*</strong> (2025). Starvation induces metabolic hepatocyte reprogramming. <em>Nature Metabolism</em>. <a href="https://doi.org/10.1038/s42255-025-01247-0" target="_blank" rel="noopener noreferrer">DOI</a></li>
-          <li><strong>Namoto K, ..., Tchorz JS*</strong> (2024). NIBR-LTSi is a selective LATS kinase inhibitor activating YAP signaling and expanding tissue stem cells in vitro and in vivo. <em>Cell Stem Cell</em>. <a href="https://doi.org/10.1016/j.stem.2024.02.008" target="_blank" rel="noopener noreferrer">DOI</a></li>
-          <li><strong>Zhao H, ..., Tchorz JS, Zhou B*</strong> (2024). Identifying specific functional roles for senescence across cell types. <em>Cell</em>. <a href="https://doi.org/10.1016/j.cell.2024.09.021" target="_blank" rel="noopener noreferrer">DOI</a></li>
-          <li><strong>Martini T, Naef F*, Tchorz JS*</strong> (2023). Spatiotemporal metabolic liver zonation and consequences on pathophysiology. <em>Annual Review of Pathology</em>. <a href="https://doi.org/10.1146/annurev-pathmechdis-031521-024831" target="_blank" rel="noopener noreferrer">DOI</a></li>
-          <li><strong>Pu W, Zhu H, Zhang M, ..., Terracciano LM, Tchorz JS*, Zhou B*</strong> (2023). Bipotent transitional liver progenitor cells contribute to liver regeneration. <em>Nature Genetics</em> (cover story). <a href="https://doi.org/10.1038/s41588-023-01335-9" target="_blank" rel="noopener noreferrer">DOI</a></li>
-          <li><strong>Liu X, ..., Tchorz JS, Zhou B*</strong> (2023). Functional ProTracer identifies patterns of cell proliferation in tissues and underlying regulatory mechanisms. <em>npj Regenerative Medicine</em>. <a href="https://doi.org/10.1038/s41536-023-00308-6" target="_blank" rel="noopener noreferrer">DOI</a></li>
-          <li><strong>Sun T, Annunziato S, ..., Cong F, Tchorz JS*</strong> (2021). ZNRF3 and RNF43 cooperate to safeguard metabolic liver zonation and hepatocyte proliferation. <em>Cell Stem Cell</em>. <a href="https://doi.org/10.1016/j.stem.2021.05.013" target="_blank" rel="noopener noreferrer">DOI</a></li>
-          <li><strong>He L, Pu W, Liu X, ..., Tchorz JS, Zhou B*</strong> (2021). Proliferation tracing reveals regional hepatocyte generation in liver homeostasis and repair. <em>Science</em>. <a href="https://doi.org/10.1126/science.abc4346" target="_blank" rel="noopener noreferrer">DOI</a></li>
-          <li><strong>Sun T, Pikiolek M, Orsini V, ..., Cong F, Tchorz JS*</strong> (2020). AXIN2+ pericentral hepatocytes have limited contributions to liver homeostasis and regeneration. <em>Cell Stem Cell</em>. <a href="https://doi.org/10.1016/j.stem.2019.10.011" target="_blank" rel="noopener noreferrer">DOI</a></li>
-          <li><strong>Greenbaum LE*, Ukomadu C*, Tchorz JS*</strong> (2020). Clinical translation of liver regeneration therapies: A conceptual road map. <em>Biochemical Pharmacology</em>. <a href="https://doi.org/10.1016/j.bcp.2020.113847" target="_blank" rel="noopener noreferrer">DOI</a></li>
-          <li><strong>Planas-Paz L, ..., Roma G, Tchorz JS*</strong> (2019). YAP, but not RSPO-LGR4/5, signaling in biliary epithelial cells promotes a ductular reaction in response to liver injury. <em>Cell Stem Cell</em>. <a href="https://doi.org/10.1016/j.stem.2019.04.005" target="_blank" rel="noopener noreferrer">DOI</a></li>
-          <li><strong>Planas-Paz L, Orsini V, Boulter L, ..., Ruffner H, Tchorz JS*</strong> (2016). The RSPO-LGR4/5-ZNRF3/RNF43 module controls liver zonation and size. <em>Nature Cell Biology</em>. <a href="https://doi.org/10.1038/ncb3337" target="_blank" rel="noopener noreferrer">DOI</a></li>
-          <li><strong>Marti P, Stein C, Blumer T, ..., Terracciano LM, Heim MH, Tchorz JS*</strong> (2015). YAP promotes proliferation, chemoresistance, and angiogenesis in human cholangiocarcinoma through TEAD transcription factors. <em>Hepatology</em>. <a href="https://doi.org/10.1002/hep.27992" target="_blank" rel="noopener noreferrer">DOI</a></li>
-          <li><strong>Dill MT, Tornillo L, ..., Bettler B*, Heim MH*, Tchorz JS*</strong> (2013). Constitutive Notch2 signaling induces hepatic tumors in mice. <em>Hepatology</em>. <a href="https://doi.org/10.1002/hep.26165" target="_blank" rel="noopener noreferrer">DOI</a></li>
-        </ol>
-      </section>
-
-      <section id="panel-join" class="overlay-panel">
-        <div class="join-layout">
-          <img src="physiology-tuebingen-join%20our%20lab.png" alt="Join our lab in Tübingen" />
-          <div>
-            <p style="margin-top:0;color:var(--muted);">Open positions at the Institute of Physiology I in Tübingen:</p>
-            <div class="job-card">
-              <h3>Research Technician – Cell Culture</h3>
-              <p style="margin:0;color:var(--muted);">Primary hepatocyte, biliary epithelial cell (BEC), and organoid culture workflows.</p>
-            </div>
-            <div class="job-card">
-              <h3>PhD Student – Data Science</h3>
-              <p style="margin:0;color:var(--muted);">Single-cell RNA-seq, spatial transcriptomics (Visium HD, GeoMx, MERFISH), and CRISPR screens.</p>
-            </div>
-            <p style="margin-bottom:0;">Contact: <a href="mailto:jan.tchorz@med.uni-tuebingen.de" style="color:var(--accent);font-weight
+              <a class="btn-link btn-sub" href="Biosketch.
