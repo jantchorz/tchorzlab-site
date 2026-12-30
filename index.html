@@ -64,7 +64,7 @@
     }
 
     .uni-tile,
-    .tile-btn,
+    .tile-link,
     .hero,
     .stripe-box {
       position: relative;
@@ -80,18 +80,16 @@
       text-decoration: none;
     }
 
-    .tile-btn {
+    .tile-link {
       cursor: pointer;
-      appearance: none;
       background: #ffffff;
       z-index: 20;
-      pointer-events: auto;
     }
 
-    .tile-btn:hover { filter: brightness(1.04); }
+    .tile-link:hover { filter: brightness(1.04); }
 
     .uni-tile img,
-    .tile-btn img,
+    .tile-link img,
     .hero img {
       display: block;
       width: 100%;
@@ -194,12 +192,14 @@
     .overlay-header h2 { margin: 0; color: var(--accent); font-size: 1.6rem; }
 
     .overlay-close {
-      appearance: none;
+      display: inline-flex;
+      align-items: center;
       border: 1px solid var(--border);
       background: var(--dark-tile);
       color: #fff;
       padding: 0.5rem 1rem;
       font-weight: 700;
+      text-decoration: none;
       cursor: pointer;
     }
 
@@ -285,21 +285,21 @@
       />
     </a>
 
-    <button type="button" class="tile-btn tile-team" data-open-overlay="team" onclick="window.__openLabOverlay && window.__openLabOverlay('team')">
+    <a class="tile-link tile-team" href="#team">
       <img src="1_Team.png" alt="Team" />
-    </button>
+    </a>
 
-    <button type="button" class="tile-btn tile-research" data-open-overlay="research" onclick="window.__openLabOverlay && window.__openLabOverlay('research')">
+    <a class="tile-link tile-research" href="#research">
       <img src="2_Research.png" alt="Research" />
-    </button>
+    </a>
 
-    <button type="button" class="tile-btn tile-publications" data-open-overlay="publications" onclick="window.__openLabOverlay && window.__openLabOverlay('publications')">
+    <a class="tile-link tile-publications" href="#publications">
       <img src="3_Publications.png" alt="Publications" />
-    </button>
+    </a>
 
-    <button type="button" class="tile-btn tile-join" data-open-overlay="join" onclick="window.__openLabOverlay && window.__openLabOverlay('join')">
+    <a class="tile-link tile-join" href="#join">
       <img src="4_Join_our_Lab.png" alt="Join our Lab" />
-    </button>
+    </a>
 
     <header class="hero">
       <img
@@ -327,7 +327,7 @@
     <div class="overlay-sheet">
       <div class="overlay-header">
         <h2 id="overlay-title">Team</h2>
-        <button type="button" class="overlay-close" id="overlay-close">Close</button>
+        <a class="overlay-close" id="overlay-close" href="#top">Close</a>
       </div>
 
       <section id="panel-team" class="overlay-panel">
@@ -435,4 +435,8 @@
           <li><strong>Martini T, Naef F*, Tchorz JS*</strong> (2023). Spatiotemporal metabolic liver zonation and consequences on pathophysiology. <em>Annual Review of Pathology</em>. <a href="https://doi.org/10.1146/annurev-pathmechdis-031521-024831" target="_blank" rel="noopener noreferrer">DOI</a></li>
           <li><strong>Pu W, Zhu H, Zhang M, ..., Terracciano LM, Tchorz JS*, Zhou B*</strong> (2023). Bipotent transitional liver progenitor cells contribute to liver regeneration. <em>Nature Genetics</em> (cover story). <a href="https://doi.org/10.1038/s41588-023-01335-9" target="_blank" rel="noopener noreferrer">DOI</a></li>
           <li><strong>Liu X, ..., Tchorz JS, Zhou B*</strong> (2023). Functional ProTracer identifies patterns of cell proliferation in tissues and underlying regulatory mechanisms. <em>npj Regenerative Medicine</em>. <a href="https://doi.org/10.1038/s41536-023-00308-6" target="_blank" rel="noopener noreferrer">DOI</a></li>
-          <li><strong>Sun T, Annunziato S, ..., Cong F, Tchorz JS*</strong> (2021). ZNRF3 and RNF43 cooperate to safeguard metabolic liver zonation and hepatocyte proliferation. <em>Cell Stem Cell</em>. <a href="
+          <li><strong>Sun T, Annunziato S, ..., Cong F, Tchorz JS*</strong> (2021). ZNRF3 and RNF43 cooperate to safeguard metabolic liver zonation and hepatocyte proliferation. <em>Cell Stem Cell</em>. <a href="https://doi.org/10.1016/j.stem.2021.05.013" target="_blank" rel="noopener noreferrer">DOI</a></li>
+          <li><strong>He L, Pu W, Liu X, ..., Tchorz JS, Zhou B*</strong> (2021). Proliferation tracing reveals regional hepatocyte generation in liver homeostasis and repair. <em>Science</em>. <a href="https://doi.org/10.1126/science.abc4346" target="_blank" rel="noopener noreferrer">DOI</a></li>
+          <li><strong>Sun T, Pikiolek M, Orsini V, ..., Cong F, Tchorz JS*</strong> (2020). AXIN2+ pericentral hepatocytes have limited contributions to liver homeostasis and regeneration. <em>Cell Stem Cell</em>. <a href="https://doi.org/10.1016/j.stem.2019.10.011" target="_blank" rel="noopener noreferrer">DOI</a></li>
+          <li><strong>Greenbaum LE*, Ukomadu C*, Tchorz JS*</strong> (2020). Clinical translation of liver regeneration therapies: A conceptual road map. <em>Biochemical Pharmacology</em>. <a href="https://doi.org/10.1016/j.bcp.2020.113847" target="_blank" rel="noopener noreferrer">DOI</a></li>
+          <li><strong>Planas-Paz L, ..., Roma G, Tchorz JS*</strong> (2019). YAP, but not RSPO-LGR4/5, signaling in biliary epithelial cells promotes a ductular reaction in response to liver injury. <em>Cell Stem Cell</em>. <a href="https
