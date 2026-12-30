@@ -16,6 +16,7 @@
       --accent: #7f1d1d;
       --gray-tile: #e2e8f0;
       --dark-tile: #0f172a;
+      --left-w: 220px;
     }
 
     * { box-sizing: border-box; }
@@ -29,29 +30,33 @@
       line-height: 1.5;
     }
 
-    .page-grid {
+    .page-wrap {
       display: grid;
-      grid-template-columns: clamp(180px, 17vw, 245px) minmax(0, 1fr);
-      grid-template-rows: auto repeat(4, minmax(0, 1fr));
+      grid-template-columns: var(--left-w) minmax(0, 1fr);
       gap: var(--gap);
       padding: var(--gap);
       width: 100%;
       max-width: 1680px;
       margin: 0 auto;
       align-items: stretch;
-      background: #ffffff;
+    }
+
+    .left-col {
+      display: flex;
+      flex-direction: column;
+      gap: var(--gap);
+      width: var(--left-w);
     }
 
     .uni-tile {
-      grid-column: 1;
-      grid-row: 1;
       display: block;
       width: 100%;
-      aspect-ratio: 1 / 0.88;
-      overflow: hidden;
+      height: 150px;
       border: 1px solid var(--border);
       background: #ffffff;
+      overflow: hidden;
       text-decoration: none;
+      flex: 0 0 auto;
     }
 
     .uni-tile img {
@@ -59,7 +64,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center;
+      object-position: center top;
     }
 
     .tile-btn {
@@ -73,15 +78,8 @@
       overflow: hidden;
       display: block;
       width: 100%;
-      height: 100%;
-      min-height: 92px;
-      grid-column: 1;
-      transition: transform 0.14s ease, box-shadow 0.14s ease;
-    }
-
-    .tile-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.14);
+      flex: 1 1 0;
+      min-height: 115px;
     }
 
     .tile-btn img {
@@ -93,20 +91,21 @@
       pointer-events: none;
     }
 
-    .tile-team { grid-row: 2; }
-    .tile-research { grid-row: 3; }
-    .tile-publications { grid-row: 4; }
-    .tile-join { grid-row: 5; }
+    .right-col {
+      display: flex;
+      flex-direction: column;
+      gap: var(--gap);
+      min-width: 0;
+    }
 
     .hero {
-      grid-column: 2;
-      grid-row: 1 / 5;
       position: relative;
       width: 100%;
-      height: 100%;
-      min-height: 0;
-      background: #0f172a;
+      flex: 1 1 auto;
+      min-height: 420px;
+      background: #1e293b;
       overflow: hidden;
+      border: 1px solid var(--border);
     }
 
     .hero img {
@@ -118,14 +117,13 @@
     }
 
     .stripe-box {
-      grid-column: 2;
-      grid-row: 5;
       position: relative;
       width: 100%;
-      height: 100%;
-      min-height: 0;
+      height: 138px;
+      flex: 0 0 auto;
       overflow: hidden;
       background: #0f172a;
+      border: 1px solid var(--border);
     }
 
     .stripe-box img {
@@ -142,38 +140,34 @@
       bottom: 8px;
       font-size: 0.75rem;
       font-weight: 500;
-      letter-spacing: 0.02em;
-      color: rgba(255, 255, 255, 0.92);
-      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.95), 0 0 8px rgba(0, 0, 0, 0.8);
+      color: #ffffff;
+      background: rgba(15, 23, 42, 0.65);
+      padding: 2px 6px;
       pointer-events: none;
     }
 
     @media (max-width: 860px) {
-      .page-grid {
+      .page-wrap {
+        grid-template-columns: 1fr;
+      }
+      .left-col {
+        width: 100%;
+        display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        grid-template-rows: auto auto auto auto auto;
       }
       .uni-tile {
-        grid-column: 1 / 3;
-        grid-row: 1;
-        aspect-ratio: 21 / 6;
+        grid-column: 1 / -1;
+        height: 120px;
       }
       .hero {
-        grid-column: 1 / 3;
-        grid-row: 2;
-        aspect-ratio: 16 / 9;
+        min-height: 240px;
       }
-      .tile-team { grid-column: 1; grid-row: 3; }
-      .tile-research { grid-column: 2; grid-row: 3; }
-      .tile-publications { grid-column: 1; grid-row: 4; }
-      .tile-join { grid-column: 2; grid-row: 4; }
       .stripe-box {
-        grid-column: 1 / 3;
-        grid-row: 5;
-        height: 130px;
+        height: 110px;
       }
     }
 
+    /* Overlay / Modal */
     .page-overlay {
       position: fixed;
       inset: 0;
@@ -194,7 +188,6 @@
       overflow-y: auto;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 0;
       box-shadow: 0 28px 70px rgba(15, 23, 42, 0.35);
       padding: 1.75rem 2rem;
     }
@@ -220,7 +213,6 @@
       border: 1px solid var(--border);
       background: var(--dark-tile);
       color: #fff;
-      border-radius: 0;
       padding: 0.5rem 1rem;
       font-weight: 700;
       cursor: pointer;
@@ -299,35 +291,39 @@
 </head>
 <body>
 
-  <div class="page-grid">
-    <a class="uni-tile" href="https://uni-tuebingen.de/en/" target="_blank" rel="noopener noreferrer" title="University of Tübingen">
-      <img src="University_Square.jpg" alt="University of Tübingen" />
-    </a>
+  <div class="page-wrap">
+    <aside class="left-col" aria-label="Lab navigation">
+      <a class="uni-tile" href="https://uni-tuebingen.de/en/" target="_blank" rel="noopener noreferrer" title="University of Tübingen">
+        <img src="University_Square.jpg" alt="University of Tübingen" />
+      </a>
 
-    <button type="button" class="tile-btn tile-team" data-open-overlay="team">
-      <img src="1_Team.png" alt="Team" />
-    </button>
+      <button type="button" class="tile-btn" data-open-overlay="team">
+        <img src="1_Team.png" alt="Team" />
+      </button>
 
-    <button type="button" class="tile-btn tile-research" data-open-overlay="research">
-      <img src="2_Research.png" alt="Research" />
-    </button>
+      <button type="button" class="tile-btn" data-open-overlay="research">
+        <img src="2_Research.png" alt="Research" />
+      </button>
 
-    <button type="button" class="tile-btn tile-publications" data-open-overlay="publications">
-      <img src="3_Publications.png" alt="Publications" />
-    </button>
+      <button type="button" class="tile-btn" data-open-overlay="publications">
+        <img src="3_Publications.png" alt="Publications" />
+      </button>
 
-    <button type="button" class="tile-btn tile-join" data-open-overlay="join">
-      <img src="4_Join_our_Lab.png" alt="Join our Lab" />
-    </button>
+      <button type="button" class="tile-btn" data-open-overlay="join">
+        <img src="4_Join_our_Lab.png" alt="Join our Lab" />
+      </button>
+    </aside>
 
-    <header class="hero">
-      <img src="hero_new.jpg" alt="Tchorz Lab – Physiology mural" />
-    </header>
+    <main class="right-col">
+      <header class="hero">
+        <img src="hero_new.jpg" alt="Tchorz Lab – Physiology mural" onerror="this.src='Physiology-Background.jpg';" />
+      </header>
 
-    <div class="stripe-box">
-      <img src="stripe%20image%20narrow.png" alt="Tchorz Lab research overview stripe" />
-      <span class="stripe-credit">image by Vanessa Orsini</span>
-    </div>
+      <div class="stripe-box">
+        <img src="stripe%20image%20narrow.png" alt="Tchorz Lab research overview stripe" />
+        <span class="stripe-credit">image by Vanessa Orsini</span>
+      </div>
+    </main>
   </div>
 
   <div id="page-overlay" class="page-overlay" role="dialog" aria-modal="true" aria-labelledby="overlay-title">
@@ -383,21 +379,21 @@
           <article class="research-card">
             <div class="research-media"><img src="dissecting%20metabolic%20and%20cellular.png" alt="Metabolic and cellular physiology" /></div>
             <div class="research-body">
-              <h3>Metabolic & Cellular (Patho)physiology</h3>
+              <h3>Metabolic &amp; Cellular (Patho)physiology</h3>
               <p>Dissecting metabolic zonation, cell plasticity, regeneration, maladaptive repair, and tumor development in liver disease.</p>
             </div>
           </article>
           <article class="research-card">
             <div class="research-media"><img src="complex%20organoid%20screening.png" alt="Complex organoid screening" /></div>
             <div class="research-body">
-              <h3>Organoid Models & CRISPR Screens</h3>
+              <h3>Organoid Models &amp; CRISPR Screens</h3>
               <p>Adult BEC organoids, single-cell transcriptomics, and CRISPR screening to identify repair mechanisms and drug targets.</p>
             </div>
           </article>
           <article class="research-card">
             <div class="research-media"><img src="Studying%20mechanism%20regulating%20tissue%20homeostasis.png" alt="Tissue homeostasis and regeneration" /></div>
             <div class="research-body">
-              <h3>Tissue Homeostasis & Pathways</h3>
+              <h3>Tissue Homeostasis &amp; Pathways</h3>
               <p>Wnt/β-catenin and Hippo/YAP-TAZ niche signaling controlling proliferation, zonation, and tumor formation.</p>
             </div>
           </article>
@@ -434,4 +430,60 @@
         <ol class="pub-list">
           <li><strong>Slabber CF, Tchorz JS*</strong> (2025). Starvation induces metabolic hepatocyte reprogramming. <em>Nature Metabolism</em>. <a href="https://doi.org/10.1038/s42255-025-01247-0" target="_blank" rel="noopener noreferrer">DOI</a></li>
           <li><strong>Namoto K, ..., Tchorz JS*</strong> (2024). NIBR-LTSi is a selective LATS kinase inhibitor activating YAP signaling and expanding tissue stem cells in vitro and in vivo. <em>Cell Stem Cell</em>. <a href="https://doi.org/10.1016/j.stem.2024.02.008" target="_blank" rel="noopener noreferrer">DOI</a></li>
-          <li><strong>Zhao H, ..., Tchor
+          <li><strong>Zhao H, ..., Tchorz JS, Zhou B*</strong> (2024). Identifying specific functional roles for senescence across cell types. <em>Cell</em>. <a href="https://doi.org/10.1016/j.cell.2024.09.021" target="_blank" rel="noopener noreferrer">DOI</a></li>
+          <li><strong>Martini T, Naef F*, Tchorz JS*</strong> (2023). Spatiotemporal metabolic liver zonation and consequences on pathophysiology. <em>Annual Review of Pathology</em>. <a href="https://doi.org/10.1146/annurev-pathmechdis-031521-024831" target="_blank" rel="noopener noreferrer">DOI</a></li>
+          <li><strong>Pu W, Zhu H, Zhang M, ..., Terracciano LM, Tchorz JS*, Zhou B*</strong> (2023). Bipotent transitional liver progenitor cells contribute to liver regeneration. <em>Nature Genetics</em> (cover story). <a href="https://doi.org/10.1038/s41588-023-01335-9" target="_blank" rel="noopener noreferrer">DOI</a></li>
+          <li><strong>Liu X, ..., Tchorz JS, Zhou B*</strong> (2023). Functional ProTracer identifies patterns of cell proliferation in tissues and underlying regulatory mechanisms. <em>npj Regenerative Medicine</em>. <a href="https://doi.org/10.1038/s41536-023-00308-6" target="_blank" rel="noopener noreferrer">DOI</a></li>
+          <li><strong>Sun T, Annunziato S, ..., Cong F, Tchorz JS*</strong> (2021). ZNRF3 and RNF43 cooperate to safeguard metabolic liver zonation and hepatocyte proliferation. <em>Cell Stem Cell</em>. <a href="https://doi.org/10.1016/j.stem.2021.05.013" target="_blank" rel="noopener noreferrer">DOI</a></li>
+          <li><strong>He L, Pu W, Liu X, ..., Tchorz JS, Zhou B*</strong> (2021). Proliferation tracing reveals regional hepatocyte generation in liver homeostasis and repair. <em>Science</em>. <a href="https://doi.org/10.1126/science.abc4346" target="_blank" rel="noopener noreferrer">DOI</a></li>
+          <li><strong>Sun T, Pikiolek M, Orsini V, ..., Cong F, Tchorz JS*</strong> (2020). AXIN2+ pericentral hepatocytes have limited contributions to liver homeostasis and regeneration. <em>Cell Stem Cell</em>. <a href="https://doi.org/10.1016/j.stem.2019.10.011" target="_blank" rel="noopener noreferrer">DOI</a></li>
+          <li><strong>Greenbaum LE*, Ukomadu C*, Tchorz JS*</strong> (2020). Clinical translation of liver regeneration therapies: A conceptual road map. <em>Biochemical Pharmacology</em>. <a href="https://doi.org/10.1016/j.bcp.2020.113847" target="_blank" rel="noopener noreferrer">DOI</a></li>
+          <li><strong>Planas-Paz L, ..., Roma G, Tchorz JS*</strong> (2019). YAP, but not RSPO-LGR4/5, signaling in biliary epithelial cells promotes a ductular reaction in response to liver injury. <em>Cell Stem Cell</em>. <a href="https://doi.org/10.1016/j.stem.2019.04.005" target="_blank" rel="noopener noreferrer">DOI</a></li>
+          <li><strong>Planas-Paz L, Orsini V, Boulter L, ..., Ruffner H, Tchorz JS*</strong> (2016). The RSPO-LGR4/5-ZNRF3/RNF43 module controls liver zonation and size. <em>Nature Cell Biology</em>. <a href="https://doi.org/10.1038/ncb3337" target="_blank" rel="noopener noreferrer">DOI</a></li>
+          <li><strong>Marti P, Stein C, Blumer T, ..., Terracciano LM, Heim MH, Tchorz JS*</strong> (2015). YAP promotes proliferation, chemoresistance, and angiogenesis in human cholangiocarcinoma through TEAD transcription factors. <em>Hepatology</em>. <a href="https://doi.org/10.1002/hep.27992" target="_blank" rel="noopener noreferrer">DOI</a></li>
+          <li><strong>Dill MT, Tornillo L, ..., Bettler B*, Heim MH*, Tchorz JS*</strong> (2013). Constitutive Notch2 signaling induces hepatic tumors in mice. <em>Hepatology</em>. <a href="https://doi.org/10.1002/hep.26165" target="_blank" rel="noopener noreferrer">DOI</a></li>
+        </ol>
+      </section>
+
+      <section id="panel-join" class="overlay-panel">
+        <div class="join-layout">
+          <img src="physiology-tuebingen-join%20our%20lab.png" alt="Join our lab in Tübingen" />
+          <div>
+            <p style="margin-top:0;color:var(--muted);">Open positions at the Institute of Physiology I in Tübingen:</p>
+            <div class="job-card">
+              <h3>Research Technician – Cell Culture</h3>
+              <p style="margin:0;color:var(--muted);">Primary hepatocyte, biliary epithelial cell (BEC), and organoid culture workflows.</p>
+            </div>
+            <div class="job-card">
+              <h3>PhD Student – Data Science</h3>
+              <p style="margin:0;color:var(--muted);">Single-cell RNA-seq, spatial transcriptomics (Visium HD, GeoMx, MERFISH), and CRISPR screens.</p>
+            </div>
+            <p style="margin-bottom:0;">Contact: <a href="mailto:jan.tchorz@med.uni-tuebingen.de" style="color:var(--accent);font-weight:600;">jan.tchorz@med.uni-tuebingen.de</a></p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <dialog id="covers-lightbox" class="lightbox">
+    <div class="lightbox-bar">
+      <span>Selected Journal Covers</span>
+      <button type="button" class="lightbox-close" id="close-covers-lightbox">Close</button>
+    </div>
+    <img src="paper%20covers.png" alt="Selected journal covers enlarged" />
+  </dialog>
+
+  <script>
+    (function () {
+      const overlay = document.getElementById("page-overlay");
+      const titleEl = document.getElementById("overlay-title");
+      const closeBtn = document.getElementById("overlay-close");
+      const titles = {
+        team: "Team",
+        research: "Research",
+        publications: "Publications",
+        join: "Join our Lab"
+      };
+      const panels = {
+        team: document.getElementById("panel-team"),
+        research: document.getElementById("panel-
