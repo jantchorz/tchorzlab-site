@@ -215,7 +215,7 @@
       backdrop-filter: blur(6px);
     }
 
-    .page-overlay.open { display: flex !important; }
+    .page-overlay.open { display: flex; }
 
     .overlay-sheet {
       width: min(1120px, 100%);
@@ -244,21 +244,19 @@
     .overlay-header h2 { margin: 0; color: var(--accent); font-size: 1.6rem; }
 
     .overlay-close {
-      display: inline-flex;
-      align-items: center;
+      appearance: none;
       border: 1px solid var(--border);
       background: var(--dark-tile);
       color: #fff;
       padding: 0.5rem 1rem;
       font-weight: 700;
-      text-decoration: none;
       cursor: pointer;
     }
 
     .overlay-close:hover { background: var(--accent); }
 
     .overlay-panel { display: none; }
-    .overlay-panel.active { display: block !important; }
+    .overlay-panel.active { display: block; }
 
     .pi-box {
       border-left: 4px solid var(--accent);
@@ -352,220 +350,4 @@
     </a>
 
     <a class="tile-link tile-team" href="#team" data-panel="team">
-      <img src="1_Team.png" alt="Team" />
-    </a>
-
-    <a class="tile-link tile-research" href="#research" data-panel="research">
-      <img src="2_Research.png" alt="Research" />
-    </a>
-
-    <a class="tile-link tile-publications" href="#publications" data-panel="publications">
-      <img src="3_Publications.png" alt="Publications" />
-    </a>
-
-    <a class="tile-link tile-join" href="#join" data-panel="join">
-      <img src="4_Join_our_Lab.png" alt="Join our Lab" />
-    </a>
-
-    <header class="hero">
-      <img
-        src="Hero_new3.jpg"
-        data-fallbacks="Hero_new3.png,hero_new.jpg,Physiology-Background.jpg"
-        alt="Tchorz Lab – Physiology mural"
-      />
-    </header>
-
-    <div class="stripe-box">
-      <img
-        src="stripe_narrow_2.png"
-        data-fallbacks="stripe_narrow_2.jpg,stripe%20image%20narrow.png"
-        alt="Tchorz Lab research overview stripe"
-      />
-      <div class="stripe-dept">
-        <span>Institute of Physiology</span>
-        <span>Department of Autonomic and Clinical Physiology</span>
-      </div>
-      <span class="stripe-credit">Image by Vanessa Orsini</span>
-    </div>
-  </div>
-
-  <div id="page-overlay" class="page-overlay" role="dialog" aria-modal="true" aria-labelledby="overlay-title">
-    <div class="overlay-sheet">
-      <div class="overlay-header">
-        <h2 id="overlay-title">Team</h2>
-        <button type="button" class="overlay-close" id="overlay-close">Close</button>
-      </div>
-
-      <section id="panel-team" class="overlay-panel">
-        <div class="pi-box">
-          <div>
-            <h3 style="margin:0 0 0.2rem;font-size:1.25rem;">Prof. Dr. Jan Stephan Tchorz</h3>
-            <div class="member-role" style="margin-bottom:0.6rem;">Institute Director · University of Tübingen</div>
-            <p style="margin:0;color:var(--muted);">
-              Prof. Dr. Jan Stephan Tchorz is Director of the Institute of Physiology I at the University of Tübingen’s Medical Faculty and a guest professor at the Norwegian PSC Research Center (NoPSC) in Oslo (collaborating with Tom H. Karlsen on primary sclerosing cholangitis). Trained in biology at the University of Halle with a PhD in physiology from the University of Basel, he returned to academia in 2025 after serving as Associate Director leading liver research groups for Novartis Institutes for BioMedical Research (NIBR) in Basel and Cambridge. His lab uses transgenic models, organoids, genetic screening, and spatial profiling to study liver disease, regeneration, tumor development, zonation, and maladaptive repair. A recipient of the Kurt-Mothes Award (2006), Swiss Junior Hepatology Prize (2010), and NIBR research awards, he has authored 40+ papers (ORCID: <a href="https://orcid.org/0000-0003-1745-6621" target="_blank" rel="noopener noreferrer" style="color:var(--accent);font-weight:600;">0000-0003-1745-6621</a>), serves as Associate Editor at <em>Journal of Hepatology</em>, and brings translational experience across small molecules, antibodies, siRNAs, gene therapies, tech transfer, and due diligence.
-            </p>
-            <div class="btn-group">
-              <a class="btn-link" href="CV_Jan_Tchorz_2026.pdf" target="_blank" rel="noopener noreferrer">Download CV (PDF)</a>
-              <a class="btn-link btn-sub" href="Biosketch.pdf" target="_blank" rel="noopener noreferrer">Biosketch (PDF)</a>
-            </div>
-          </div>
-
-          <a class="uni-emblem" href="https://uni-tuebingen.de/en/" target="_blank" rel="noopener noreferrer" title="University of Tübingen">
-            <img
-              src="University_Square_2.jpg"
-              data-fallbacks="Universitty_Square_2.jpg,University_Square.jpg,University_Square_2.png,Universitty_Square_2.png"
-              alt="University of Tübingen emblem"
-            />
-          </a>
-        </div>
-
-        <h3 style="margin:1.25rem 0 0.4rem;">Research Group</h3>
-        <div class="team-grid">
-          <div class="member-card"><h3>Prof. Dr. Thomas Wieder</h3><div class="member-role">Deputy Institute Director</div></div>
-          <div class="member-card"><h3>Gisela Wälder</h3><div class="member-role">Secretary</div></div>
-          <div class="member-card"><h3>PD Dr. Lisann Pelzl</h3><div class="member-role">Senior Postdoc</div></div>
-          <div class="member-card"><h3>Dr. Mehrdad Ghashghaeinia</h3><div class="member-role">Senior Postdoc</div></div>
-          <div class="member-card"><h3>Dr. Sebastian Bergling</h3><div class="member-role">Lead, Data Science</div></div>
-          <div class="member-card"><h3>Dr. Carlotta Mayer</h3><div class="member-role">Postdoc</div></div>
-          <div class="member-card"><h3>Dr. Josefin Weber</h3><div class="member-role">Postdoc</div></div>
-          <div class="member-card"><h3>Claudia Lück Delgado</h3><div class="member-role">PhD Student</div></div>
-          <div class="member-card"><h3>Nastassja Lehman</h3><div class="member-role">Scientific Associate, Histology</div></div>
-          <div class="member-card"><h3>Hanna Sommer</h3><div class="member-role">Master Student</div></div>
-        </div>
-
-        <h3 style="margin:1.5rem 0 0.4rem;">Teaching Staff</h3>
-        <div class="team-grid">
-          <div class="member-card"><h3>Prof. Dr. Dr. Wolfgang Bernhard</h3><div class="member-role">Lecturer</div></div>
-          <div class="member-card"><h3>Prof. Dr. Dr. Sascha Venturelli</h3><div class="member-role">Lecturer</div></div>
-          <div class="member-card"><h3>Dr. Peter Dreischer</h3><div class="member-role">Lead, Practical Courses in Physiology</div></div>
-        </div>
-      </section>
-
-      <section id="panel-research" class="overlay-panel">
-        <div class="research-grid">
-          <article class="research-card">
-            <div class="research-media"><img src="dissecting%20metabolic%20and%20cellular.png" alt="Metabolic and cellular physiology" /></div>
-            <div class="research-body">
-              <h3>Metabolic & Cellular (Patho)physiology</h3>
-              <p>Dissecting metabolic zonation, cell plasticity, regeneration, maladaptive repair, and tumor development in liver disease.</p>
-            </div>
-          </article>
-          <article class="research-card">
-            <div class="research-media"><img src="complex%20organoid%20screening.png" alt="Complex organoid screening" /></div>
-            <div class="research-body">
-              <h3>Organoid Models & CRISPR Screens</h3>
-              <p>Adult BEC organoids, single-cell transcriptomics, and CRISPR screening to identify repair mechanisms and drug targets.</p>
-            </div>
-          </article>
-          <article class="research-card">
-            <div class="research-media"><img src="Studying%20mechanism%20regulating%20tissue%20homeostasis.png" alt="Tissue homeostasis and regeneration" /></div>
-            <div class="research-body">
-              <h3>Tissue Homeostasis & Pathways</h3>
-              <p>Wnt/β-catenin and Hippo/YAP-TAZ niche signaling controlling proliferation, zonation, and tumor formation.</p>
-            </div>
-          </article>
-          <article class="research-card">
-            <div class="research-media"><img src="studying%20multicellular%20dynamics.png" alt="Multicellular dynamics" /></div>
-            <div class="research-body">
-              <h3>Multicellular Dynamics</h3>
-              <p>Studying cell plasticity and regeneration across organ systems and disease states.</p>
-            </div>
-          </article>
-          <article class="research-card">
-            <div class="research-media"><img src="Bild1.jpg" alt="Spatial transcriptomics" /></div>
-            <div class="research-body">
-              <h3>Spatial Profiling</h3>
-              <p>Spatial transcriptomics and tissue mapping of human liver disease samples.</p>
-            </div>
-          </article>
-          <article class="research-card">
-            <div class="research-media"><img src="Collaborative-network.png" alt="Collaborations" /></div>
-            <div class="research-body">
-              <h3>Collaborations</h3>
-              <p>International academic and industry partnerships across Europe, North America, and Asia.</p>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section id="panel-publications" class="overlay-panel">
-        <div class="banner-frame">
-          <button type="button" id="open-covers-lightbox" aria-label="View paper covers in full size">
-            <img src="paper%20covers.png" alt="Selected journal covers" />
-          </button>
-        </div>
-        <ol class="pub-list">
-          <li><strong>Slabber CF, Tchorz JS*</strong> (2025). Starvation induces metabolic hepatocyte reprogramming. <em>Nature Metabolism</em>. <a href="https://doi.org/10.1038/s42255-025-01247-0" target="_blank" rel="noopener noreferrer">DOI</a></li>
-          <li><strong>Namoto K, ..., Tchorz JS*</strong> (2024). NIBR-LTSi is a selective LATS kinase inhibitor activating YAP signaling and expanding tissue stem cells in vitro and in vivo. <em>Cell Stem Cell</em>. <a href="https://doi.org/10.1016/j.stem.2024.02.008" target="_blank" rel="noopener noreferrer">DOI</a></li>
-          <li><strong>Zhao H, ..., Tchorz JS, Zhou B*</strong> (2024). Identifying specific functional roles for senescence across cell types. <em>Cell</em>. <a href="https://doi.org/10.1016/j.cell.2024.09.021" target="_blank" rel="noopener noreferrer">DOI</a></li>
-          <li><strong>Martini T, Naef F*, Tchorz JS*</strong> (2023). Spatiotemporal metabolic liver zonation and consequences on pathophysiology. <em>Annual Review of Pathology</em>. <a href="https://doi.org/10.1146/annurev-pathmechdis-031521-024831" target="_blank" rel="noopener noreferrer">DOI</a></li>
-          <li><strong>Pu W, Zhu H, Zhang M, ..., Terracciano LM, Tchorz JS*, Zhou B*</strong> (2023). Bipotent transitional liver progenitor cells contribute to liver regeneration. <em>Nature Genetics</em> (cover story). <a href="https://doi.org/10.1038/s41588-023-01335-9" target="_blank" rel="noopener noreferrer">DOI</a></li>
-          <li><strong>Liu X, ..., Tchorz JS, Zhou B*</strong> (2023). Functional ProTracer identifies patterns of cell proliferation in tissues and underlying regulatory mechanisms. <em>npj Regenerative Medicine</em>. <a href="https://doi.org/10.1038/s41536-023-00308-6" target="_blank" rel="noopener noreferrer">DOI</a></li>
-          <li><strong>Sun T, Annunziato S, ..., Cong F, Tchorz JS*</strong> (2021). ZNRF3 and RNF43 cooperate to safeguard metabolic liver zonation and hepatocyte proliferation. <em>Cell Stem Cell</em>. <a href="https://doi.org/10.1016/j.stem.2021.05.013" target="_blank" rel="noopener noreferrer">DOI</a></li>
-          <li><strong>He L, Pu W, Liu X, ..., Tchorz JS, Zhou B*</strong> (2021). Proliferation tracing reveals regional hepatocyte generation in liver homeostasis and repair. <em>Science</em>. <a href="https://doi.org/10.1126/science.abc4346" target="_blank" rel="noopener noreferrer">DOI</a></li>
-          <li><strong>Sun T, Pikiolek M, Orsini V, ..., Cong F, Tchorz JS*</strong> (2020). AXIN2+ pericentral hepatocytes have limited contributions to liver homeostasis and regeneration. <em>Cell Stem Cell</em>. <a href="https://doi.org/10.1016/j.stem.2019.10.011" target="_blank" rel="noopener noreferrer">DOI</a></li>
-          <li><strong>Greenbaum LE*, Ukomadu C*, Tchorz JS*</strong> (2020). Clinical translation of liver regeneration therapies: A conceptual road map. <em>Biochemical Pharmacology</em>. <a href="https://doi.org/10.1016/j.bcp.2020.113847" target="_blank" rel="noopener noreferrer">DOI</a></li>
-          <li><strong>Planas-Paz L, ..., Roma G, Tchorz JS*</strong> (2019). YAP, but not RSPO-LGR4/5, signaling in biliary epithelial cells promotes a ductular reaction in response to liver injury. <em>Cell Stem Cell</em>. <a href="https://doi.org/10.1016/j.stem.2019.04.005" target="_blank" rel="noopener noreferrer">DOI</a></li>
-          <li><strong>Planas-Paz L, Orsini V, Boulter L, ..., Ruffner H, Tchorz JS*</strong> (2016). The RSPO-LGR4/5-ZNRF3/RNF43 module controls liver zonation and size. <em>Nature Cell Biology</em>. <a href="https://doi.org/10.1038/ncb3337" target="_blank" rel="noopener noreferrer">DOI</a></li>
-          <li><strong>Marti P, Stein C, Blumer T, ..., Terracciano LM, Heim MH, Tchorz JS*</strong> (2015). YAP promotes proliferation, chemoresistance, and angiogenesis in human cholangiocarcinoma through TEAD transcription factors. <em>Hepatology</em>. <a href="https://doi.org/10.1002/hep.27992" target="_blank" rel="noopener noreferrer">DOI</a></li>
-          <li><strong>Dill MT, Tornillo L, ..., Bettler B*, Heim MH*, Tchorz JS*</strong> (2013). Constitutive Notch2 signaling induces hepatic tumors in mice. <em>Hepatology</em>. <a href="https://doi.org/10.1002/hep.26165" target="_blank" rel="noopener noreferrer">DOI</a></li>
-        </ol>
-      </section>
-
-      <section id="panel-join" class="overlay-panel">
-        <div class="join-layout">
-          <img src="physiology-tuebingen-join%20our%20lab.png" alt="Join our lab in Tübingen" />
-          <div>
-            <p style="margin-top:0;color:var(--muted);">Open positions at the Institute of Physiology I in Tübingen:</p>
-            <div class="job-card">
-              <h3>Research Technician – Cell Culture</h3>
-              <p style="margin:0;color:var(--muted);">Primary hepatocyte, biliary epithelial cell (BEC), and organoid culture workflows.</p>
-            </div>
-            <div class="job-card">
-              <h3>PhD Student – Data Science</h3>
-              <p style="margin:0;color:var(--muted);">Single-cell RNA-seq, spatial transcriptomics (Visium HD, GeoMx, MERFISH), and CRISPR screens.</p>
-            </div>
-            <p style="margin-bottom:0;">Contact: <a href="mailto:jan.tchorz@med.uni-tuebingen.de" style="color:var(--accent);font-weight:600;">jan.tchorz@med.uni-tuebingen.de</a></p>
-          </div>
-        </div>
-      </section>
-    </div>
-  </div>
-
-  <dialog id="covers-lightbox" class="lightbox">
-    <div class="lightbox-bar">
-      <span>Selected Journal Covers</span>
-      <button type="button" class="lightbox-close" id="close-covers-lightbox">Close</button>
-    </div>
-    <img src="paper%20covers.png" alt="Selected journal covers enlarged" />
-  </dialog>
-
-  <script>
-    (function () {
-      const overlay = document.getElementById("page-overlay");
-      const titleEl = document.getElementById("overlay-title");
-      const closeBtn = document.getElementById("overlay-close");
-
-      const titles = {
-        team: "Team",
-        research: "Research",
-        publications: "Publications",
-        join: "Join our Lab"
-      };
-
-      const panels = {
-        team: document.getElementById("panel-team"),
-        research: document.getElementById("panel-research"),
-        publications: document.getElementById("panel-publications"),
-        join: document.getElementById("panel-join")
-      };
-
-      function showPanel(key) {
-        if (!overlay || !panels[key]) return;
-        Object.keys(panels).forEach(function (k) {
-          panels[k].classList.toggle("active", k === key);
-        });
-        if (titleEl) titleEl.textContent = titles[key] || "Tchorz Lab";
-        overlay.classList.add("open");
-        document.body.style.overflow = "hidden";
-      }
+      <img src="1_Team.
