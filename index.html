@@ -6,7 +6,7 @@
   <title>Tchorz Lab – Institute of Physiology I, University of Tübingen</title>
   <style>
     :root {
-      --gap: 12px;
+      --gap: 10px;
       --bg: #ffffff;
       --surface: #ffffff;
       --soft: #f8fafc;
@@ -16,7 +16,6 @@
       --accent: #7f1d1d;
       --gray-tile: #e2e8f0;
       --dark-tile: #0f172a;
-      --left-w: 220px;
     }
 
     * { box-sizing: border-box; }
@@ -27,62 +26,66 @@
       background: var(--bg);
       color: var(--ink);
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      line-height: 1.5;
     }
 
-    .page-wrap {
+    .collage {
       display: grid;
-      grid-template-columns: var(--left-w) minmax(0, 1fr);
+      grid-template-columns: 19.6% calc(80.4% - var(--gap));
       gap: var(--gap);
       padding: var(--gap);
       width: 100%;
       max-width: 1680px;
       margin: 0 auto;
-      align-items: stretch;
+      aspect-ratio: 1366 / 720;
+      background: #ffffff;
     }
 
     .left-col {
-      display: flex;
-      flex-direction: column;
+      display: grid;
+      grid-template-rows: 1.18fr 1fr 1fr 1fr 1fr;
       gap: var(--gap);
-      width: var(--left-w);
+      height: 100%;
+      min-height: 0;
     }
 
-    .uni-tile {
-      display: block;
-      width: 100%;
-      height: 150px;
-      border: 1px solid var(--border);
-      background: #ffffff;
-      overflow: hidden;
-      text-decoration: none;
-      flex: 0 0 auto;
+    .right-col {
+      display: grid;
+      grid-template-rows: 4.18fr 1fr;
+      gap: var(--gap);
+      height: 100%;
+      min-height: 0;
     }
 
-    .uni-tile img {
+    .uni-tile,
+    .tile-btn,
+    .hero,
+    .stripe-box {
+      position: relative;
       display: block;
       width: 100%;
       height: 100%;
-      object-fit: cover;
-      object-position: center top;
+      min-height: 0;
+      overflow: hidden;
+      border: 0;
+      margin: 0;
+      padding: 0;
+      background: #ffffff;
+      text-decoration: none;
     }
 
     .tile-btn {
-      appearance: none;
-      margin: 0;
-      padding: 0;
-      border: 1px solid var(--border);
-      border-radius: 0;
-      background: #ffffff;
       cursor: pointer;
-      overflow: hidden;
-      display: block;
-      width: 100%;
-      flex: 1 1 0;
-      min-height: 115px;
+      appearance: none;
     }
 
-    .tile-btn img {
+    .tile-btn:hover {
+      filter: brightness(1.04);
+    }
+
+    .uni-tile img,
+    .tile-btn img,
+    .hero img,
+    .stripe-box img {
       display: block;
       width: 100%;
       height: 100%;
@@ -91,54 +94,19 @@
       pointer-events: none;
     }
 
-    .right-col {
-      display: flex;
-      flex-direction: column;
-      gap: var(--gap);
-      min-width: 0;
-    }
-
     .hero {
-      position: relative;
-      width: 100%;
-      flex: 1 1 auto;
-      min-height: 420px;
-      background: #1e293b;
-      overflow: hidden;
-      border: 1px solid var(--border);
-    }
-
-    .hero img {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
+      background: #0f172a;
     }
 
     .stripe-box {
-      position: relative;
-      width: 100%;
-      height: 138px;
-      flex: 0 0 auto;
-      overflow: hidden;
       background: #0f172a;
-      border: 1px solid var(--border);
-    }
-
-    .stripe-box img {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
     }
 
     .stripe-credit {
       position: absolute;
-      right: 12px;
-      bottom: 8px;
-      font-size: 0.75rem;
+      right: 10px;
+      bottom: 6px;
+      font-size: 0.72rem;
       font-weight: 500;
       color: #ffffff;
       background: rgba(15, 23, 42, 0.65);
@@ -146,24 +114,23 @@
       pointer-events: none;
     }
 
-    @media (max-width: 860px) {
-      .page-wrap {
+    @media (max-width: 900px) {
+      .collage {
+        aspect-ratio: auto;
         grid-template-columns: 1fr;
       }
       .left-col {
-        width: 100%;
-        display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-rows: auto repeat(2, 130px);
+        height: auto;
       }
       .uni-tile {
         grid-column: 1 / -1;
         height: 120px;
       }
-      .hero {
-        min-height: 240px;
-      }
-      .stripe-box {
-        height: 110px;
+      .right-col {
+        grid-template-rows: 260px 120px;
+        height: auto;
       }
     }
 
@@ -291,7 +258,7 @@
 </head>
 <body>
 
-  <div class="page-wrap">
+  <div class="collage">
     <aside class="left-col" aria-label="Lab navigation">
       <a class="uni-tile" href="https://uni-tuebingen.de/en/" target="_blank" rel="noopener noreferrer" title="University of Tübingen">
         <img src="University_Square.jpg" alt="University of Tübingen" />
@@ -486,4 +453,67 @@
       };
       const panels = {
         team: document.getElementById("panel-team"),
-        research: document.getElementById("panel-
+        research: document.getElementById("panel-research"),
+        publications: document.getElementById("panel-publications"),
+        join: document.getElementById("panel-join")
+      };
+
+      function openOverlay(key, syncHash) {
+        if (!panels[key] || !overlay) return;
+        Object.keys(panels).forEach(function (k) {
+          panels[k].classList.toggle("active", k === key);
+        });
+        if (titleEl) titleEl.textContent = titles[key] || "Tchorz Lab";
+        overlay.classList.add("open");
+        document.body.style.overflow = "hidden";
+        if (syncHash && location.hash !== "#" + key) {
+          history.replaceState(null, "", "#" + key);
+        }
+      }
+
+      function closeOverlay() {
+        if (!overlay) return;
+        overlay.classList.remove("open");
+        document.body.style.overflow = "";
+        if (location.hash) {
+          history.replaceState(null, "", location.pathname + location.search);
+        }
+      }
+
+      document.addEventListener("click", function (e) {
+        const trigger = e.target.closest("[data-open-overlay]");
+        if (trigger) {
+          e.preventDefault();
+          openOverlay(trigger.dataset.openOverlay, true);
+          return;
+        }
+        if (e.target === closeBtn || e.target === overlay) {
+          closeOverlay();
+        }
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && overlay && overlay.classList.contains("open")) {
+          closeOverlay();
+        }
+      });
+
+      const initialHash = location.hash.replace("#", "").toLowerCase();
+      if (panels[initialHash]) {
+        openOverlay(initialHash, false);
+      }
+
+      const dialog = document.getElementById("covers-lightbox");
+      const openCovers = document.getElementById("open-covers-lightbox");
+      const closeCovers = document.getElementById("close-covers-lightbox");
+      if (dialog && openCovers && closeCovers) {
+        openCovers.addEventListener("click", function () { dialog.showModal(); });
+        closeCovers.addEventListener("click", function () { dialog.close(); });
+        dialog.addEventListener("click", function (e) {
+          if (e.target === dialog) dialog.close();
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
