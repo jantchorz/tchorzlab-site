@@ -1,126 +1,170 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tchorz Lab | Prof. Dr. Jan S. Tchorz</title>
-  <meta name="description" content="Laboratory of Prof. Dr. Jan S. Tchorz – Physiology & Liver Research." />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tchorz Lab – Molecular Physiology & Tissue Regeneration</title>
   <style>
     :root {
-      --bg: #f8fafc;
-      --card: #ffffff;
+      --bg: #0f172a;
+      --surface: #ffffff;
       --text: #0f172a;
       --muted: #475569;
-      --accent: #0f766e;
       --border: #e2e8f0;
+      --accent: #7f1d1d;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    * { box-sizing: border-box; }
+
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       color: var(--text);
+      background: var(--surface);
       line-height: 1.6;
     }
-    header {
-      background: var(--card);
-      border-bottom: 1px solid var(--border);
-      padding: 1rem 1.5rem;
-      position: sticky;
-      top: 0;
+
+    .hero {
+      min-height: 68vh;
+      display: flex;
+      align-items: flex-end;
+      padding: 3rem 1.5rem;
+      color: #fff;
+      background:
+        linear-gradient(to top, rgba(15, 23, 42, 0.78), rgba(15, 23, 42, 0.25)),
+        url("Physiology-Background.jpg") center / cover no-repeat;
     }
-    .nav {
-      max-width: 960px;
+
+    .hero-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .hero h1 {
+      margin: 0 0 0.4rem;
+      font-size: clamp(2.2rem, 5vw, 3.6rem);
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 3.5rem 1.5rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      background: #fff;
+    }
+
+    .card img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+    }
+
+    .card-body {
+      padding: 1.1rem 1.25rem;
+    }
+
+    .card h2 {
+      margin: 0 0 0.4rem;
+      font-size: 1.15rem;
+      color: var(--accent);
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 1.5rem;
+      background: #f8fafc;
+    }
+
+    .footer-inner {
+      max-width: 1080px;
       margin: 0 auto;
       display: flex;
-      justify-content: space-between;
-      align-items: center;
       flex-wrap: wrap;
-      gap: 1rem;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
     }
-    .brand { font-weight: 700; font-size: 1.15rem; color: var(--text); text-decoration: none; }
-    .nav a { color: var(--muted); text-decoration: none; margin-left: 1.25rem; font-size: 0.95rem; }
-    .nav a:hover { color: var(--accent); }
-    main { max-width: 960px; margin: 2.5rem auto; padding: 0 1.5rem; }
-    .hero {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 2.5rem;
-      margin-bottom: 2rem;
-    }
-    .hero h1 { font-size: 2rem; margin-bottom: 0.5rem; }
-    .hero .subtitle { color: var(--accent); font-weight: 600; margin-bottom: 1rem; }
-    section {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 2rem;
-      margin-bottom: 1.5rem;
-    }
-    h2 { font-size: 1.35rem; margin-bottom: 0.75rem; color: var(--text); }
-    p + p { margin-top: 0.75rem; }
-    ul { margin-left: 1.25rem; margin-top: 0.5rem; }
-    li { margin-bottom: 0.4rem; }
-    footer {
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.85rem;
-      padding: 2rem 1rem 3rem;
+
+    .footer-inner img {
+      display: block;
+      max-height: 56px;
+      width: auto;
+      object-fit: contain;
     }
   </style>
 </head>
 <body>
-  <header>
-    <div class="nav">
-      <a class="brand" href="#">Tchorz Lab</a>
-      <nav>
-        <a href="#research">Research</a>
-        <a href="#publications">Publications</a>
-        <a href="#team">Team</a>
-        <a href="#contact">Contact</a>
-      </nav>
+  <header class="hero">
+    <div class="hero-inner">
+      <h1>Tchorz Lab</h1>
+      <p>Laboratory of Prof. Dr. Jan S. Tchorz · University of Tübingen</p>
     </div>
   </header>
 
-  <main>
-    <div class="hero">
-      <h1>Laboratory of Prof. Dr. Jan S. Tchorz</h1>
-      <p class="subtitle">Liver Physiology, Regeneration & Disease</p>
-      <p>
-        Welcome to the Tchorz Lab. We investigate cellular mechanisms of liver homeostasis,
-        regeneration, and disease using advanced lineage tracing, spatial biology, and molecular physiology.
-      </p>
-    </div>
+  <main class="container">
+    <section class="grid-2">
+      <article class="card">
+        <img src="tchorzlab-expertise.png" alt="Tchorz Lab research expertise" />
+        <div class="card-body">
+          <h2>Research Expertise</h2>
+          <p>Signaling pathways, liver physiology, and regenerative mechanisms.</p>
+        </div>
+      </article>
 
-    <section id="research">
-      <h2>Research Focus</h2>
-      <ul>
-        <li>Hepatocyte zonation and homeostatic proliferation</li>
-        <li>Liver regeneration and cellular plasticity</li>
-        <li>Translational studies combining mouse models and human tissue</li>
-      </ul>
-    </section>
+      <article class="card">
+        <img src="Collaborative-network.png" alt="Collaborative research network" />
+        <div class="card-body">
+          <h2>Collaborations</h2>
+          <p>International partnerships across academia and translational research.</p>
+        </div>
+      </article>
 
-    <section id="publications">
-      <h2>Selected Publications</h2>
-      <p>Coming soon – we are currently updating our publication list.</p>
-    </section>
+      <article class="card">
+        <img src="physiology-tuebingen-join%20our%20lab.png" alt="Join our lab in Tübingen" />
+        <div class="card-body">
+          <h2>Join Our Lab</h2>
+          <p>Open positions and opportunities for researchers and students.</p>
+        </div>
+      </article>
 
-    <section id="team">
-      <h2>Team</h2>
-      <p><strong>PI:</strong> Prof. Dr. Jan S. Tchorz</p>
-      <p>More team profiles will be added shortly.</p>
-    </section>
-
-    <section id="contact">
-      <h2>Contact</h2>
-      <p>Email: <a href="mailto:jan@tchorzlab.com">jan@tchorzlab.com</a></p>
-      <p>GitHub: <a href="https://github.com/jantchorz" target="_blank" rel="noopener">github.com/jantchorz</a></p>
+      <article class="card">
+        <img src="Bild1.jpg" alt="Laboratory overview" />
+        <div class="card-body">
+          <h2>Lab Highlights</h2>
+          <p>Selected visual overview – replace with <a href="tchorzlab%20image.png">tchorzlab image.png</a> if preferred.</p>
+        </div>
+      </article>
     </section>
   </main>
 
   <footer>
-    © 2026 Tchorz Lab · Prof. Dr. Jan S. Tchorz
+    <div class="footer-inner">
+      <div>
+        <strong>Tchorz Lab</strong> · Redirects from physiology-lab.com active
+      </div>
+      <a href="https://uni-tuebingen.de/en/" target="_blank" rel="noopener noreferrer">
+        <img src="university.png" alt="University of Tübingen" />
+      </a>
+    </div>
   </footer>
 </body>
 </html>
