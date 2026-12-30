@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tchorz Lab | Prof. Dr. Jan S. Tchorz</title>
+  <meta name="description" content="Laboratory of Prof. Dr. Jan S. Tchorz – Physiology & Liver Research." />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0f766e;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 1.5rem;
+      position: sticky;
+      top: 0;
+    }
+    .nav {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .brand { font-weight: 700; font-size: 1.15rem; color: var(--text); text-decoration: none; }
+    .nav a { color: var(--muted); text-decoration: none; margin-left: 1.25rem; font-size: 0.95rem; }
+    .nav a:hover { color: var(--accent); }
+    main { max-width: 960px; margin: 2.5rem auto; padding: 0 1.5rem; }
+    .hero {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2.5rem;
+      margin-bottom: 2rem;
+    }
+    .hero h1 { font-size: 2rem; margin-bottom: 0.5rem; }
+    .hero .subtitle { color: var(--accent); font-weight: 600; margin-bottom: 1rem; }
+    section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2rem;
+      margin-bottom: 1.5rem;
+    }
+    h2 { font-size: 1.35rem; margin-bottom: 0.75rem; color: var(--text); }
+    p + p { margin-top: 0.75rem; }
+    ul { margin-left: 1.25rem; margin-top: 0.5rem; }
+    li { margin-bottom: 0.4rem; }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      padding: 2rem 1rem 3rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <a class="brand" href="#">Tchorz Lab</a>
+      <nav>
+        <a href="#research">Research</a>
+        <a href="#publications">Publications</a>
+        <a href="#team">Team</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <h1>Laboratory of Prof. Dr. Jan S. Tchorz</h1>
+      <p class="subtitle">Liver Physiology, Regeneration & Disease</p>
+      <p>
+        Welcome to the Tchorz Lab. We investigate cellular mechanisms of liver homeostasis,
+        regeneration, and disease using advanced lineage tracing, spatial biology, and molecular physiology.
+      </p>
+    </div>
+
+    <section id="research">
+      <h2>Research Focus</h2>
+      <ul>
+        <li>Hepatocyte zonation and homeostatic proliferation</li>
+        <li>Liver regeneration and cellular plasticity</li>
+        <li>Translational studies combining mouse models and human tissue</li>
+      </ul>
+    </section>
+
+    <section id="publications">
+      <h2>Selected Publications</h2>
+      <p>Coming soon – we are currently updating our publication list.</p>
+    </section>
+
+    <section id="team">
+      <h2>Team</h2>
+      <p><strong>PI:</strong> Prof. Dr. Jan S. Tchorz</p>
+      <p>More team profiles will be added shortly.</p>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <p>Email: <a href="mailto:jan@tchorzlab.com">jan@tchorzlab.com</a></p>
+      <p>GitHub: <a href="https://github.com/jantchorz" target="_blank" rel="noopener">github.com/jantchorz</a></p>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 Tchorz Lab · Prof. Dr. Jan S. Tchorz
+  </footer>
+</body>
+</html>
