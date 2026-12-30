@@ -71,9 +71,8 @@
 
     .tile-link:hover { filter: brightness(1.04); }
 
-    .uni-half { display: none; }
-
-    .uni-tile > img,
+    .uni-tile picture,
+    .uni-tile img,
     .tile-link img,
     .hero img {
       display: block;
@@ -129,29 +128,12 @@
       .uni-tile {
         grid-column: 1 / 3;
         grid-row: 1;
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: var(--gap);
-        overflow: visible;
+        background: #ffffff;
+        pointer-events: none;
       }
-      .uni-tile > img { display: none; }
-      .uni-half {
-        position: relative;
-        display: block;
-        overflow: hidden;
-        border: 1px solid var(--border);
-        background: var(--bg);
+      .uni-tile img {
+        object-fit: contain;
       }
-      .uni-half img {
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 200%;
-        max-width: none;
-        height: 100%;
-        object-fit: cover;
-      }
-      .uni-half-right img { left: -100%; }
       .tile-team { grid-column: 1; grid-row: 2; }
       .tile-research { grid-column: 2; grid-row: 2; }
       .hero { grid-column: 1 / 3; grid-row: 3; height: auto; aspect-ratio: 16 / 10; }
@@ -271,13 +253,10 @@
 <body>
   <div class="collage">
     <a class="uni-tile" href="https://uni-tuebingen.de/en/" target="_blank" rel="noopener noreferrer" title="University of Tübingen">
-      <img src="Universitty_Square_2.jpg" data-fallbacks="University_Square_2.jpg,University_Square.jpg" alt="University of Tübingen" />
-      <span class="uni-half uni-half-left" aria-hidden="true">
-        <img src="Universitty_Square_2.jpg" data-fallbacks="University_Square_2.jpg,University_Square.jpg" alt="" />
-      </span>
-      <span class="uni-half uni-half-right" aria-hidden="true">
-        <img src="Universitty_Square_2.jpg" data-fallbacks="University_Square_2.jpg,University_Square.jpg" alt="" />
-      </span>
+      <picture>
+        <source media="(max-width: 900px)" srcset="university.jpg" />
+        <img src="Universitty_Square_2.jpg" data-fallbacks="University_Square_2.jpg,University_Square.jpg" alt="University of Tübingen" />
+      </picture>
     </a>
 
     <a class="tile-link tile-team" href="#team" data-panel="team"><img src="1_Team.png" alt="Team" /></a>
