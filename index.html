@@ -214,8 +214,34 @@
     .uni-emblem img { display: block; width: 100%; height: auto; max-height: 84px; object-fit: contain; }
 
     .btn-group { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1rem; }
-    .btn-link { display: inline-flex; align-items: center; padding: 0.55rem 1rem; background: var(--dark-tile); color: #fff; text-decoration: none; font-size: 0.9rem; font-weight: 600; }
+    .btn-link {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.55rem 1rem;
+      background: var(--dark-tile);
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border: 0;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .btn-link:hover { background: var(--accent); }
     .btn-sub { background: var(--gray-tile); color: var(--ink); border: 1px solid var(--border); }
+    .btn-sub:hover { background: #cbd5e1; }
+
+    .biosketch-content {
+      display: none;
+      margin-top: 1rem;
+      padding: 1rem 1.15rem;
+      background: var(--soft);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      line-height: 1.5;
+      font-size: 0.94rem;
+    }
+    .biosketch-content.is-open { display: block; }
 
     .team-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 0.85rem; margin-top: 0.85rem; }
     .member-card { border: 1px solid var(--border); padding: 0.95rem 1.1rem; background: var(--soft); }
@@ -289,15 +315,20 @@
 
       <section id="panel-team" class="overlay-panel">
         <div class="pi-box">
-          <div>
+          <div style="flex:1 1 auto;">
             <h3 style="margin:0 0 0.2rem;font-size:1.25rem;">Prof. Dr. Jan Stephan Tchorz</h3>
             <div class="member-role" style="margin-bottom:0.6rem;">Institute Director · University of Tübingen</div>
-            <p style="margin:0;color:var(--muted);">
-              Prof. Dr. Jan Stephan Tchorz is Director of the Institute of Physiology I at the University of Tübingen’s Medical Faculty and a guest professor at the Norwegian PSC Research Center (NoPSC) in Oslo (collaborating with Tom H. Karlsen on primary sclerosing cholangitis). Trained in biology at the University of Halle with a PhD in physiology from the University of Basel, he returned to academia in 2025 after serving as Associate Director leading liver research groups for Novartis Institutes for BioMedical Research (NIBR) in Basel and Cambridge. His lab uses transgenic models, organoids, genetic screening, and spatial profiling to study liver disease, regeneration, tumor development, zonation, and maladaptive repair. A recipient of the Kurt-Mothes Award (2006), Swiss Junior Hepatology Prize (2010), and NIBR research awards, he has authored 40+ papers (ORCID: <a href="https://orcid.org/0000-0003-1745-6621" target="_blank" rel="noopener noreferrer" style="color:var(--accent);font-weight:600;">0000-0003-1745-6621</a>), serves as Associate Editor at <em>Journal of Hepatology</em>, and brings translational experience across small molecules, antibodies, siRNAs, gene therapies, tech transfer, and due diligence.
-            </p>
+
             <div class="btn-group">
               <a class="btn-link" href="CV_Jan_Tchorz_2026.pdf" target="_blank" rel="noopener noreferrer">Download CV (PDF)</a>
-              <a class="btn-link btn-sub" href="Biosketch.pdf" target="_blank" rel="noopener noreferrer">Biosketch (PDF)</a>
+              <button type="button" class="btn-link btn-sub" id="toggle-biosketch" aria-expanded="false" aria-controls="biosketch-content">Biosketch</button>
+            </div>
+
+            <div id="biosketch-content" class="biosketch-content">
+              <p style="margin:0 0 0.85rem;">
+                Prof. Dr. Jan Stephan Tchorz is Director of the Institute of Physiology I at the University of Tübingen’s Medical Faculty and a guest professor at the Norwegian PSC Research Center (NoPSC) in Oslo (collaborating with Tom H. Karlsen on primary sclerosing cholangitis). Trained in biology at the University of Halle with a PhD in physiology from the University of Basel, he returned to academia in 2025 after serving as Associate Director leading liver research groups for Novartis Institutes for BioMedical Research (NIBR) in Basel and Cambridge. His lab uses transgenic models, organoids, genetic screening, and spatial profiling to study liver disease, regeneration, tumor development, zonation, and maladaptive repair. A recipient of the Kurt-Mothes Award (2006), Swiss Junior Hepatology Prize (2010), and NIBR research awards, he has authored 40+ papers (ORCID: <a href="https://orcid.org/0000-0003-1745-6621" target="_blank" rel="noopener noreferrer" style="color:var(--accent);font-weight:600;">0000-0003-1745-6621</a>), serves as Associate Editor at <em>Journal of Hepatology</em>, and brings translational experience across small molecules, antibodies, siRNAs, gene therapies, tech transfer, and due diligence.
+              </p>
+              <a class="btn-link btn-sub" href="Biosketch.pdf" target="_blank" rel="noopener noreferrer">Download Biosketch (PDF)</a>
             </div>
           </div>
           <a class="uni-emblem" href="https://uni-tuebingen.de/en/" target="_blank" rel="noopener noreferrer" title="University of Tübingen">
@@ -310,7 +341,6 @@
           <div class="member-card"><h3>Prof. Dr. Thomas Wieder</h3><div class="member-role">Deputy Institute Director</div></div>
           <div class="member-card"><h3>Gisela Wälder</h3><div class="member-role">Secretary</div></div>
           <div class="member-card"><h3>PD Dr. Lisann Pelzl</h3><div class="member-role">Senior Postdoc</div></div>
-          <div class="member-card"><h3>Dr. Mehrdad Ghashghaeinia</h3><div class="member-role">Senior Postdoc</div></div>
           <div class="member-card"><h3>Dr. Sebastian Bergling</h3><div class="member-role">Lead, Data Science</div></div>
           <div class="member-card"><h3>Dr. Carlotta Mayer</h3><div class="member-role">Postdoc</div></div>
           <div class="member-card"><h3>Dr. Josefin Weber</h3><div class="member-role">Postdoc</div></div>
@@ -324,14 +354,15 @@
           <div class="member-card"><h3>Prof. Dr. Dr. Wolfgang Bernhard</h3><div class="member-role">Lecturer</div></div>
           <div class="member-card"><h3>Prof. Dr. Dr. Sascha Venturelli</h3><div class="member-role">Lecturer</div></div>
           <div class="member-card"><h3>Dr. Peter Dreischer</h3><div class="member-role">Lead, Practical Courses in Physiology</div></div>
+          <div class="member-card"><h3>Dr. Mehrdad Ghashghaeinia</h3><div class="member-role">Lead, Seminars in Physiology</div></div>
         </div>
       </section>
 
       <section id="panel-research" class="overlay-panel">
         <div class="research-grid">
-          <article class="research-card"><div class="research-media"><img src="dissecting%20metabolic%20and%20cellular.png" alt="Metabolic and cellular physiology" /></div><div class="research-body"><h3>Metabolic & Cellular (Patho)physiology</h3><p>Dissecting metabolic zonation, cell plasticity, regeneration, maladaptive repair, and tumor development in liver disease.</p></div></article>
-          <article class="research-card"><div class="research-media"><img src="complex%20organoid%20screening.png" alt="Complex organoid screening" /></div><div class="research-body"><h3>Organoid Models & CRISPR Screens</h3><p>Adult BEC organoids, single-cell transcriptomics, and CRISPR screening to identify repair mechanisms and drug targets.</p></div></article>
-          <article class="research-card"><div class="research-media"><img src="Studying%20mechanism%20regulating%20tissue%20homeostasis.png" alt="Tissue homeostasis and regeneration" /></div><div class="research-body"><h3>Tissue Homeostasis & Pathways</h3><p>Wnt/β-catenin and Hippo/YAP-TAZ niche signaling controlling proliferation, zonation, and tumor formation.</p></div></article>
+          <article class="research-card"><div class="research-media"><img src="dissecting%20metabolic%20and%20cellular.png" alt="Metabolic and cellular physiology" /></div><div class="research-body"><h3>Metabolic &amp; Cellular (Patho)physiology</h3><p>Dissecting metabolic zonation, cell plasticity, regeneration, maladaptive repair, and tumor development in liver disease.</p></div></article>
+          <article class="research-card"><div class="research-media"><img src="complex%20organoid%20screening.png" alt="Complex organoid screening" /></div><div class="research-body"><h3>Organoid Models &amp; CRISPR Screens</h3><p>Adult BEC organoids, single-cell transcriptomics, and CRISPR screening to identify repair mechanisms and drug targets.</p></div></article>
+          <article class="research-card"><div class="research-media"><img src="Studying%20mechanism%20regulating%20tissue%20homeostasis.png" alt="Tissue homeostasis and regeneration" /></div><div class="research-body"><h3>Tissue Homeostasis &amp; Pathways</h3><p>Wnt/β-catenin and Hippo/YAP-TAZ niche signaling controlling proliferation, zonation, and tumor formation.</p></div></article>
           <article class="research-card"><div class="research-media"><img src="studying%20multicellular%20dynamics.png" alt="Multicellular dynamics" /></div><div class="research-body"><h3>Multicellular Dynamics</h3><p>Studying cell plasticity and regeneration across organ systems and disease states.</p></div></article>
           <article class="research-card"><div class="research-media"><img src="Bild1.jpg" alt="Spatial transcriptomics" /></div><div class="research-body"><h3>Spatial Profiling</h3><p>Spatial transcriptomics and tissue mapping of human liver disease samples.</p></div></article>
           <article class="research-card"><div class="research-media"><img src="Collaborative-network.png" alt="Collaborations" /></div><div class="research-body"><h3>Collaborations</h3><p>International academic and industry partnerships across Europe, North America, and Asia.</p></div></article>
@@ -384,114 +415,4 @@
         <ol class="pub-list">
           <li><strong>Martini T, Naef F*, Tchorz JS*</strong> (2023). Spatiotemporal Metabolic Liver Zonation and Consequences on Pathophysiology. <em>Annu Rev Pathol</em>, 18:439–466. DOI: <a href="https://doi.org/10.1146/annurev-pathmechdis-031521-024831" target="_blank" rel="noopener noreferrer">10.1146/annurev-pathmechdis-031521-024831</a></li>
           <li><strong>Annunziato S, Sun T, Tchorz JS*</strong> (2022). The RSPO-LGR4/5-ZNRF3/RNF43 module in liver homeostasis, regeneration, and disease. <em>Hepatology</em>, 76(3):888–899. DOI: <a href="https://doi.org/10.1002/hep.32328" target="_blank" rel="noopener noreferrer">10.1002/hep.32328</a></li>
-          <li><strong>Chen F*, Schönberger K, Tchorz JS*</strong> (2023). Distinct hepatocyte identities in liver homeostasis and regeneration. <em>JHEP Rep</em>, 5(8):100779. DOI: <a href="https://doi.org/10.1016/j.jhepr.2023.100779" target="_blank" rel="noopener noreferrer">10.1016/j.jhepr.2023.100779</a></li>
-          <li><strong>Greenbaum LE*, Ukomadu C*, Tchorz JS*</strong> (2020). Clinical translation of liver regeneration therapies: A conceptual road map. <em>Biochem Pharmacol</em>, 175:113847. DOI: <a href="https://doi.org/10.1016/j.bcp.2020.113847" target="_blank" rel="noopener noreferrer">10.1016/j.bcp.2020.113847</a></li>
-          <li><strong>Tchorz JS*</strong> (2020). The Conundrum of the Pericentral Hepatic Niche: WNT/β-Catenin Signaling, Metabolic Zonation, and Many Open Questions. <em>Gene Expr</em>, 20(2):119–124. DOI: <a href="https://doi.org/10.3727/105221620X16007982788168" target="_blank" rel="noopener noreferrer">10.3727/105221620X16007982788168</a></li>
-        </ol>
-
-        <h3 class="pub-section-title">Editorials, Commentaries and News & Views</h3>
-        <ol class="pub-list">
-          <li><strong>Slabber CF, Tchorz JS*</strong> (2025). Starvation induces metabolic hepatocyte reprogramming. <em>Nat Metab</em>, 7(5):864–866. DOI: <a href="https://doi.org/10.1038/s42255-025-01286-x" target="_blank" rel="noopener noreferrer">10.1038/s42255-025-01286-x</a></li>
-          <li><strong>Annunziato S, Tchorz JS*</strong> (2021). Liver zonation-a journey through space and time. <em>Nat Metab</em>, 3(1):7–8. DOI: <a href="https://doi.org/10.1038/s42255-020-00333-z" target="_blank" rel="noopener noreferrer">10.1038/s42255-020-00333-z</a></li>
-          <li><strong>Tchorz JS*</strong> (2024). Prometheus 2.0: drug-induced liver regeneration arising. <em>Cell Res</em>, 34(8):541–542. DOI: <a href="https://doi.org/10.1038/s41422-024-00965-w" target="_blank" rel="noopener noreferrer">10.1038/s41422-024-00965-w</a></li>
-          <li><strong>Chen F, Tchorz JS*</strong> (2022). Multicellular dynamics of zonal liver regeneration mapped in space and time. <em>Cell Stem Cell</em>, 29(6):871–872. DOI: <a href="https://doi.org/10.1016/j.stem.2022.05.008" target="_blank" rel="noopener noreferrer">10.1016/j.stem.2022.05.008</a></li>
-          <li><strong>Tchorz JS*</strong> (2022). Retuning hepatocytes improves their functional engraftment. <em>Hepatology</em>, 76(6):1557–1559. DOI: <a href="https://doi.org/10.1002/hep.32513" target="_blank" rel="noopener noreferrer">10.1002/hep.32513</a></li>
-          <li><strong>Chen F, Tchorz JS</strong> (2025). Postnatal hepatocyte proliferation - challenge and opportunity for gene therapy. <em>J Hepatol</em>, 83(6):1253–1255. DOI: <a href="https://doi.org/10.1016/j.jhep.2025.09.025" target="_blank" rel="noopener noreferrer">10.1016/j.jhep.2025.09.025</a></li>
-          <li><strong>Dill MT, Tchorz JS</strong> (2025). SRChing for new targets in HCC. <em>Hepatology</em>, 82(6):1408–1410. DOI: <a href="https://doi.org/10.1097/HEP.0000000000001285" target="_blank" rel="noopener noreferrer">10.1097/HEP.0000000000001285</a></li>
-          <li><strong>Schönberger K, Tchorz JS</strong> (2023). Hepatic stellate cells: From bad reputation to mediators of liver homeostasis. <em>Sci Signal</em>, 16(787):eadh5460. DOI: <a href="https://doi.org/10.1126/scisignal.adh5460" target="_blank" rel="noopener noreferrer">10.1126/scisignal.adh5460</a></li>
-          <li><strong>Sun T, Annunziato S, Tchorz JS</strong> (2020). Prometheus revisited: liver homeostasis and repair. <em>Aging</em>, 12(6):4685–4687. DOI: <a href="https://doi.org/10.18632/aging.102957" target="_blank" rel="noopener noreferrer">10.18632/aging.102957</a></li>
-          <li><strong>Sun T, Annunziato S, Tchorz JS</strong> (2019). Hepatic ductular reaction: a double-edged sword. <em>Aging</em>, 11(21):9223–9224. DOI: <a href="https://doi.org/10.18632/aging.102386" target="_blank" rel="noopener noreferrer">10.18632/aging.102386</a></li>
-        </ol>
-      </section>
-
-      <section id="panel-join" class="overlay-panel">
-        <div class="join-layout">
-          <img src="physiology-tuebingen-join%20our%20lab.png" alt="Join our lab in Tübingen" />
-          <div>
-            <p style="margin-top:0;color:var(--muted);">Open positions at the Institute of Physiology I in Tübingen:</p>
-            <div class="job-card"><h3>Research Technician – Cell Culture</h3><p style="margin:0;color:var(--muted);">Primary hepatocyte, biliary epithelial cell (BEC), and organoid culture workflows.</p></div>
-            <div class="job-card"><h3>PhD Student – Data Science</h3><p style="margin:0;color:var(--muted);">Single-cell RNA-seq, spatial transcriptomics (Visium HD, GeoMx, MERFISH), and CRISPR screens.</p></div>
-            <p style="margin-bottom:0;">Contact: <a href="mailto:jan.tchorz@med.uni-tuebingen.de" style="color:var(--accent);font-weight:600;">jan.tchorz@med.uni-tuebingen.de</a></p>
-          </div>
-        </div>
-      </section>
-    </div>
-  </div>
-
-  <dialog id="covers-lightbox" class="lightbox">
-    <div class="lightbox-bar">
-      <span>Selected Journal Covers</span>
-      <button type="button" class="lightbox-close" id="close-covers-lightbox">Close</button>
-    </div>
-    <img src="paper%20covers.png" alt="Selected journal covers enlarged" />
-  </dialog>
-
-  <script>
-    (function () {
-      const overlay = document.getElementById("page-overlay");
-      const titleEl = document.getElementById("overlay-title");
-      const closeBtn = document.getElementById("overlay-close");
-      const titles = { team: "Team", research: "Research", publications: "Publications", join: "Join our Lab" };
-      const panels = {
-        team: document.getElementById("panel-team"),
-        research: document.getElementById("panel-research"),
-        publications: document.getElementById("panel-publications"),
-        join: document.getElementById("panel-join")
-      };
-
-      function openPanel(key) {
-        if (!panels[key] || !overlay) return;
-        Object.keys(panels).forEach((k) => panels[k].classList.toggle("is-active", k === key));
-        titleEl.textContent = titles[key] || "Tchorz Lab";
-        overlay.classList.add("is-open");
-        document.body.style.overflow = "hidden";
-      }
-
-      function closePanel() {
-        if (!overlay) return;
-        overlay.classList.remove("is-open");
-        document.body.style.overflow = "";
-        if (location.hash) {
-          try { history.replaceState(null, "", location.pathname + location.search); } catch (_) {}
-        }
-      }
-
-      document.querySelectorAll(".tile-link[data-panel]").forEach((link) => {
-        link.addEventListener("click", (e) => {
-          e.preventDefault();
-          const key = link.dataset.panel;
-          openPanel(key);
-          try { history.replaceState(null, "", "#" + key); } catch (_) {}
-        });
-      });
-
-      function syncHash() {
-        const key = (location.hash || "").replace(/^#/, "").toLowerCase();
-        if (panels[key]) openPanel(key);
-      }
-
-      window.addEventListener("hashchange", syncHash);
-      syncHash();
-
-      closeBtn.addEventListener("click", closePanel);
-      overlay.addEventListener("click", (e) => { if (e.target === overlay) closePanel(); });
-      document.addEventListener("keydown", (e) => { if (e.key === "Escape" && overlay.classList.contains("is-open")) closePanel(); });
-
-      document.querySelectorAll("img[data-fallbacks]").forEach((img) => {
-        const list = img.dataset.fallbacks.split(",").map((s) => s.trim()).filter(Boolean);
-        let i = 0;
-        img.addEventListener("error", () => { if (i < list.length) img.src = list[i++]; });
-      });
-
-      const dialog = document.getElementById("covers-lightbox");
-      const openCovers = document.getElementById("open-covers-lightbox");
-      const closeCovers = document.getElementById("close-covers-lightbox");
-      if (dialog && openCovers && closeCovers) {
-        openCovers.addEventListener("click", () => dialog.showModal());
-        closeCovers.addEventListener("click", () => dialog.close());
-        dialog.addEventListener("click", (e) => { if (e.target === dialog) dialog.close(); });
-      }
-    })();
-  </script>
-</body>
-</html>
+          <li><strong>Chen F*, Schönberger K, Tchorz JS*</strong> (2023). Distinct hepatocyte identities in liver homeostasis and regeneration. <em>JHEP Rep</em>,
